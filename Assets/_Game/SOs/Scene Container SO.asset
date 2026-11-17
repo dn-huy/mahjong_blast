@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcf96fb948c5c5f47b1282eb702f91ec, type: 3}
+  m_Name: Scene Container SO
+  m_EditorClassIdentifier: 
+  _sceneDictionary:
+    _keyData: 000000000100000002000000
+    _valueData:
+    - Scene: {fileID: 102900000, guid: ed64121fe9c5d0f4aaa9770d2f5851b6, type: 3}
+      SceneName: Splash
+      sceneIndex: 0
+      sceneEnabled: 1
+    - Scene: {fileID: 102900000, guid: c6e25003634ea904e8a1303f1fc68877, type: 3}
+      SceneName: Home
+      sceneIndex: 1
+      sceneEnabled: 1
+    - Scene: {fileID: 102900000, guid: b07ff73c6296cf84bb11a855a56d3427, type: 3}
+      SceneName: GamePlay
+      sceneIndex: 2
+      sceneEnabled: 1

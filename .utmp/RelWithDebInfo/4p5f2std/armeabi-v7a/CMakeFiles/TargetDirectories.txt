@@ -1,0 +1,8 @@
+H:/Unity Projects/Mahjong Blast/.utmp/RelWithDebInfo/4p5f2std/armeabi-v7a/CMakeFiles/edit_cache.dir
+H:/Unity Projects/Mahjong Blast/.utmp/RelWithDebInfo/4p5f2std/armeabi-v7a/CMakeFiles/rebuild_cache.dir
+H:/Unity Projects/Mahjong Blast/.utmp/RelWithDebInfo/4p5f2std/armeabi-v7a/GameActivity/CMakeFiles/game.dir
+H:/Unity Projects/Mahjong Blast/.utmp/RelWithDebInfo/4p5f2std/armeabi-v7a/GameActivity/CMakeFiles/edit_cache.dir
+H:/Unity Projects/Mahjong Blast/.utmp/RelWithDebInfo/4p5f2std/armeabi-v7a/GameActivity/CMakeFiles/rebuild_cache.dir
+H:/Unity Projects/Mahjong Blast/.utmp/RelWithDebInfo/4p5f2std/armeabi-v7a/FramePacing/CMakeFiles/swappywrapper.dir
+H:/Unity Projects/Mahjong Blast/.utmp/RelWithDebInfo/4p5f2std/armeabi-v7a/FramePacing/CMakeFiles/edit_cache.dir
+H:/Unity Projects/Mahjong Blast/.utmp/RelWithDebInfo/4p5f2std/armeabi-v7a/FramePacing/CMakeFiles/rebuild_cache.dir

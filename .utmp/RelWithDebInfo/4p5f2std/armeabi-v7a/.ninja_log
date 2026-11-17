@@ -1,0 +1,12 @@
+# ninja log v5
+47	165	8165236036643175	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	cc26acdf16b91965
+167	269	8165236037651829	H:/Unity Projects/Mahjong Blast/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/4p5f2std/obj/armeabi-v7a/libswappywrapper.so	cc888431d1817671
+23	911	8165236044082776	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	b8f18b880cae95e1
+28	916	8165236044077790	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	5458b67d09fe7f57
+35	962	8165236044603459	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	4c2fef35fed325b9
+1	975	8165236044665164	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	a9b92e4e21137ad2
+8	985	8165236044852431	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	223fbc70ac468111
+41	1093	8165236045934244	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	32ed3e88d3a4f96f
+18	1167	8165236046657159	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	bc145c808cc7d346
+13	1229	8165236047259879	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	eec7c91655504bd1
+1229	1301	8165236048021145	H:/Unity Projects/Mahjong Blast/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/4p5f2std/obj/armeabi-v7a/libgame.so	93279cc9b6bcfcc0

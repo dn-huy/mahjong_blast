@@ -1,0 +1,39 @@
+using Base;
+using Base.Helper;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace GamePlay
+{
+    public class PanelGamePlay : UIPanelBase
+    {
+        [SerializeField] Button _btSetting;
+        [SerializeField] Button _btHome;
+        [SerializeField] GameObject _waitScreen;
+        private void Start()
+        {
+            _btSetting.onClick.AddListener(OnClickSetting);
+            _btHome.onClick.AddListener(OnClickHome);
+        }
+
+        void OnClickSetting()
+        {
+            UIHelper.SingleInteractUI(() =>
+            {
+                UIManager.instance.Show<PanelSetting>();
+            });
+        }
+        void OnClickHome()
+        {
+            UIHelper.SingleInteractUI(() =>
+            {
+                GlobalObject.instance.loadingScreen.ShowLoading(2, false);
+                GlobalObject.instance.loadSceneManager.LoadSceneAsync(SceneEnum.Home);
+            });
+        }
+        public void SetWaitScreen(bool active)
+        {
+            _waitScreen.SetActive(active);
+        }
+    }
+}
