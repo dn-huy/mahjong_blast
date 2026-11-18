@@ -1,6 +1,9 @@
 using Base;
+using Base.Sound;
 using DG.Tweening;
 using Sirenix.OdinInspector;
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace GamePlay
@@ -22,6 +25,8 @@ namespace GamePlay
         [SerializeField] private PendingCardController _pendingController;
         [SerializeField] private HintController _hintController;
         private Geometry.GeometryIndex _geometry;
+        List<Card> _blockedCache = new();
+        private readonly List<int> _blockerIds = new();
         private void Start()
         {
             _config = GlobalObject.instance.dataManager.gamePlayConfigSO;
@@ -70,10 +75,10 @@ namespace GamePlay
             ClearHint();
 
             if (_cards[id1] != null)
-                _cards[id1].SetHint(true);
+                _cards[id1].ViewHint(true);
 
             if (_cards[id2] != null)
-                _cards[id2].SetHint(true);
+                _cards[id2].ViewHint(true);
         }
 
         #endregion
@@ -81,6 +86,7 @@ namespace GamePlay
         [Button]
         public void GenerateLevel()
         {
+            _blockedCache.Clear();
             if (_config == null)
                 _config = GlobalObject.instance.dataManager.gamePlayConfigSO;
 
@@ -97,7 +103,7 @@ namespace GamePlay
             }
 
             LevelGenerator generator = new LevelGenerator();
-            _levelData = generator.Generate(_config, _center.position);
+            _levelData = generator.Generate(_config, _center.position, _pendingController.maxCapacity);
 
             if (_levelData == null ||
                 _levelData.tiles == null ||
@@ -109,7 +115,7 @@ namespace GamePlay
 
             // Validation is diagnostic only. A failed validation does
             // not prevent the generated board from being spawned.
-            bool isValid = Validator.Validate(_levelData);
+            bool isValid = Validator.Validate(_levelData, _pendingController.maxCapacity);
 
             if (!isValid)
             {
@@ -153,7 +159,7 @@ namespace GamePlay
                 Vector3 position = new Vector3(
                     center.x + localPosition.x - offset.x,
                     center.y + localPosition.y - offset.y,
-                    0f
+                    0
                 );
 
                 Card card = Instantiate(
@@ -163,11 +169,7 @@ namespace GamePlay
                     _center
                 );
 
-                card.Initialize(
-                    tile,
-                    collection.GetCardInfo(tile.faceId).image,
-                    tile.layer
-                );
+                card.Initialize(tile, collection.GetCardInfo(tile.faceId).image, true);
 
                 _cards[tile.id] = card;
             }
@@ -194,17 +196,21 @@ namespace GamePlay
             if (index < 0 || index >= _removed.Length || _removed[index])
                 return;
 
-            if (!Rules.IsFree(
-                index,
-                _levelData.tiles,
-                _removed,
-                _geometry))
+            if (!IsCardFree(card))
             {
-                Debug.Log("Tile is blocked!");
+                SoundManager.instance.PlayAudioOnce(SFXEnum.CardIsBlocked);
+                HapticManager.PlayHaptic(Lofelt.NiceVibrations.HapticPatterns.PresetType.MediumImpact);
+                AddToBlockedCache(card);
+                List<Card> blockedList = GetBlockingCards(card, true);
+                foreach (Card block in blockedList)
+                    block.Shake();
+                card.Shake();
                 return;
             }
 
+            SoundManager.instance.PlayAudioOnce(SFXEnum.SelectCard);
             _pendingController.AddCard(card);
+            CheckBlockedCache();
         }
 
         public void SelectTile(int index)
@@ -214,7 +220,10 @@ namespace GamePlay
 
             _removed[index] = true;
         }
-
+        bool IsCardFree(Card card)
+        {
+            return Rules.IsFree(card.data.id, _levelData.tiles, _removed, _geometry);
+        }
         public void RemovePair(int id1, int id2)
         {
             if (_removed == null ||
@@ -234,6 +243,7 @@ namespace GamePlay
 
             if (_cards[id2] != null)
                 _cards[id2].Remove();
+            SoundManager.instance.PlayAudioOnce(SFXEnum.PairComplete);
 
             CheckWin();
         }
@@ -303,7 +313,7 @@ namespace GamePlay
             foreach (Card card in _cards)
             {
                 if (card != null)
-                    card.SetHint(false);
+                    card.ViewHint(false);
             }
         }
 
@@ -319,7 +329,7 @@ namespace GamePlay
                 _pendingController.GetPendingFaces(),
                 _pendingController.maxCapacity,
                 100000,
-                Random.Range(0, int.MaxValue),
+               UnityEngine.Random.Range(0, int.MaxValue),
                 3,
                 0.8f
             );
@@ -343,12 +353,11 @@ namespace GamePlay
                 if (_removed[tile.id])
                     continue;
 
-                _cards[tile.id].Initialize(
-                    tile,
-                    collection.GetCardInfo(tile.faceId).image,
-                    tile.layer
-                );
+                _cards[tile.id].Initialize(tile, collection.GetCardInfo(tile.faceId).image, false);
             }
+            foreach (Card card in _blockedCache)
+                card.ViewBlocked(false);
+            _blockedCache.Clear();
         }
 
         public void RestorePendingCard(Card card)
@@ -374,17 +383,76 @@ namespace GamePlay
             Vector3 position = new Vector3(
                 center.x + localPosition.x - offset.x,
                 center.y + localPosition.y - offset.y,
-                0f
+                0
             );
 
-            card.transform.DOKill();
-            card.transform.DOMove(position, 0.3f);
+            card.MoveTo(position, 0.3f);
+            card.ResetSortingOrder();
         }
 
         public void Undo()
         {
             if (_pendingController != null)
                 _pendingController.Undo();
+        }
+        public List<Card> GetBlockingCards(Card card, bool bothSides = false)
+        {
+            return card == null
+                ? new List<Card>()
+                : GetBlockingCards(card.data.id, bothSides);
+        }
+
+        public List<Card> GetBlockingCards(int id, bool bothSides = false)
+        {
+            var result = new List<Card>();
+            GetBlockingCards(id, result, bothSides);
+            return result;
+        }
+
+        // Bản không cấp phát: truyền list tái sử dụng.
+        public void GetBlockingCards(int id, List<Card> result, bool bothSides = false)
+        {
+            result.Clear();
+
+            if (_levelData == null || _removed == null || _cards == null)
+                return;
+
+            Rules.GetBlockers(
+                id,
+                _levelData.tiles,
+                _removed,
+                _geometry,
+                _blockerIds,
+                bothSides
+            );
+
+            for (int i = 0; i < _blockerIds.Count; i++)
+            {
+                Card c = _cards[_blockerIds[i]];
+
+                if (c != null)
+                    result.Add(c);
+            }
+        }
+
+        public void AddToBlockedCache(Card card)
+        {
+            if (_blockedCache.Contains(card) == false)
+            {
+                _blockedCache.Add(card);
+                card.ViewBlocked(true);
+            }
+        }
+        public void CheckBlockedCache()
+        {
+            for (int i = _blockedCache.Count - 1; i >= 0; i--)
+            {
+                if (IsCardFree(_blockedCache[i]))
+                {
+                    _blockedCache[i].ViewBlocked(false);
+                    _blockedCache.RemoveAt(i);
+                }
+            }
         }
     }
 }

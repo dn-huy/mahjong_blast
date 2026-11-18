@@ -8,14 +8,11 @@ namespace GamePlay
     public class PendingCardController : MonoBehaviour
     {
         private List<Card> _pendingCards = new();
-        private List<Card> _undoHistory = new();
-
-        public List<Card> pendingCards => _pendingCards;
+        public bool _canUndo => _pendingCards.Count > 0;
 
         [SerializeField] Transform[] _slots;
 
         public int maxCapacity => _slots.Length;
-        public bool CanUndo => _undoHistory.Count > 0;
 
         const float CardMoveTime = 0.3f;
 
@@ -32,7 +29,6 @@ namespace GamePlay
         void OnLevelStart()
         {
             _pendingCards.Clear();
-            _undoHistory.Clear();
         }
 
         public void AddCard(Card card)
@@ -40,7 +36,7 @@ namespace GamePlay
             if (card == null || _pendingCards.Count >= maxCapacity)
                 return;
 
-            card.SetHint(false);
+            card.ViewHint(false);
 
             BoardManager.instance.SelectTile(card.data.id);
 
@@ -51,14 +47,10 @@ namespace GamePlay
                 {
                     Card matchedCard = _pendingCards[i];
 
-                    // Card đã ghép đôi không còn có thể Undo
-                    _undoHistory.Remove(matchedCard);
-
-                    BoardManager.instance.RemovePair(
-                        card.data.id,
-                        matchedCard.data.id
-                    );
-
+                    card.MoveTo(matchedCard.transform.position, CardMoveTime, () =>
+                    {
+                        BoardManager.instance.RemovePair(card.data.id, matchedCard.data.id);
+                    });
                     _pendingCards.RemoveAt(i);
 
                     SortCards();
@@ -67,10 +59,7 @@ namespace GamePlay
             }
 
             _pendingCards.Add(card);
-
-            // Lưu lịch sử Undo
-            _undoHistory.Add(card);
-
+            card.SetSortingOrder(100);
             card.SetInteractable(false);
 
             SortCards();
@@ -81,24 +70,23 @@ namespace GamePlay
 
         public void Undo()
         {
-            if (!CanUndo)
+            if (!_canUndo)
                 return;
 
-            int lastIndex = _undoHistory.Count - 1;
 
-            Card card = _undoHistory[lastIndex];
+            Card card = _pendingCards[_pendingCards.Count - 1];
 
-            _undoHistory.RemoveAt(lastIndex);
+            _pendingCards.RemoveAt(_pendingCards.Count - 1);
 
-            if (card == null)
-                return;
+            //if (card == null)
+            //    return;
 
-            int pendingIndex = _pendingCards.IndexOf(card);
+            //int pendingIndex = _pendingCards.IndexOf(card);
 
-            if (pendingIndex < 0)
-                return;
+            //if (pendingIndex < 0)
+            //    return;
 
-            _pendingCards.RemoveAt(pendingIndex);
+            //_pendingCards.RemoveAt(pendingIndex);
 
             BoardManager.instance.RestorePendingCard(card);
 
@@ -109,15 +97,7 @@ namespace GamePlay
         {
             for (int i = 0; i < _pendingCards.Count; i++)
             {
-                if (_pendingCards[i] == null)
-                    continue;
-
-                _pendingCards[i].transform.DOKill();
-
-                _pendingCards[i].transform.DOMove(
-                    _slots[i].position,
-                    CardMoveTime
-                );
+                _pendingCards[i].MoveTo(_slots[i].position, CardMoveTime);
             }
         }
 

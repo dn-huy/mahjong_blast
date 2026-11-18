@@ -7,7 +7,7 @@ namespace GamePlay
     {
         private const float GeometryEpsilon = 0.0001f;
 
-        public LevelData Generate(GamePlayConfigSO config, Vector2 center)
+        public LevelData Generate(GamePlayConfigSO config, Vector2 center, int pendingCapacity)
         {
             if (config == null)
             {
@@ -67,6 +67,8 @@ namespace GamePlay
 
                 bool solved = solver.Solve(
                     tiles,
+                    new List<int>(),
+                    Mathf.Max(0, pendingCapacity),
                     remainingSearchBudget,
                     seed,
                     difficulty,
@@ -299,8 +301,14 @@ namespace GamePlay
                     candidates.Add(candidate);
                 }
 
+                // Not enough fully-supported positions on this layer: place what
+                // fits and let later layers / the base-layer top-up take the rest
+                // instead of discarding the whole attempt.
                 if (candidates.Count < targetCount)
-                    return new List<Tile>();
+                    targetCount = candidates.Count;
+
+                if (targetCount == 0)
+                    break;
 
                 // Keep each upper layer compact around the center of the
                 // lower layer. Board bounds only reject out-of-range tiles;
@@ -330,7 +338,26 @@ namespace GamePlay
                 remaining -= targetCount;
             }
 
-            if (remaining != 0 || result.Count != total)
+            // Top-up: tiles that upper layers could not hold go onto unused
+            // base-lattice positions (the base layer needs no support), which
+            // are already sorted by distance from the center.
+            if (remaining > 0)
+            {
+                int extraStart = baseCount;
+
+                if (basePositions.Count - extraStart < remaining)
+                    return new List<Tile>();
+
+                for (int i = 0; i < remaining; i++)
+                {
+                    Vector2Int p = basePositions[extraStart + i];
+                    result.Add(new Tile(nextId++, p.x, p.y, 0));
+                }
+
+                remaining = 0;
+            }
+
+            if (result.Count != total)
                 return new List<Tile>();
 
             return result;

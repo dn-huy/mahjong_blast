@@ -54,6 +54,7 @@ namespace Base.Helper
         public const string FX = "FX";
         public const string UI = "UI";
         public const string FX_UI = "FX UI";
+        public const string PENDING = "Pending";
 
         public static string GetSortingLayerName(SortingLayerEnum sortingLayer)
         {
@@ -70,6 +71,8 @@ namespace Base.Helper
                     return UI;
                 case SortingLayerEnum.FX_UI:
                     return FX_UI;
+                case SortingLayerEnum.PENDING:
+                    return PENDING;
             }
         }
     }
@@ -174,7 +177,7 @@ namespace Base.Helper
         public static void PlayButtonSFXAndHaptic()
         {
             Sound.SoundManager.instance.PlayAudioOnce(Sound.SFXEnum.ButtonOnclick);
-            HapticManager.PlayHaptic();
+            //HapticManager.PlayHaptic();
         }
     }
 }

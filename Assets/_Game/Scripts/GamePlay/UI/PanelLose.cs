@@ -1,4 +1,5 @@
 using Base.Helper;
+using Base.Sound;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,6 +15,7 @@ namespace GamePlay
         private void OnEnable()
         {
             GameEvent.PopupOpen?.Invoke(this);
+            SoundManager.instance.PlayAudioOnce(SFXEnum.Lose);
         }
         protected override void OnDisable()
         {

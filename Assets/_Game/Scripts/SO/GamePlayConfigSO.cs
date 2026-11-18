@@ -24,6 +24,7 @@ public class GamePlayConfigSO : ScriptableObject
     public int maxAttempts = 30;
     public int searchLimit = 300000;
 
+
     [Header("Difficulty")]
     [Range(1, 5)]
     public int difficulty = 1;

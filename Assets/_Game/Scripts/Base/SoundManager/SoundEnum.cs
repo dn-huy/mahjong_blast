@@ -9,5 +9,10 @@ namespace Base.Sound
     {
         None,
         ButtonOnclick,
+        SelectCard,
+        CardIsBlocked,
+        PairComplete,
+        Win,
+        Lose,
     }
 }

@@ -17,8 +17,8 @@ MonoBehaviour:
   totalPair: 72
   minLayers: 2
   maxLayers: 5
-  tileWidth: 2.1
-  tileHeight: 2.64
+  tileWidth: 1.95
+  tileHeight: 2.5
   layerOffsetX: 0
   layerOffsetY: 0.15
   maxAttempts: 30

@@ -16,7 +16,8 @@ namespace Base
             BACKGROUND,
             FX,
             UI,
-            FX_UI
+            FX_UI,
+            PENDING,
         }
     }
 }

@@ -41,6 +41,12 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Pending
+    uniqueID: 1157713297
+    locked: 0
+  - name: FX
+    uniqueID: 692730195
+    locked: 0
   - name: UI
     uniqueID: 3815297977
     locked: 0

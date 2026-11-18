@@ -88,6 +88,60 @@ namespace GamePlay
                 );
             }
 
+            // Các tile đang đè lên tile này (layer cao hơn, chưa bị remove).
+            public void GetCoveringTiles(
+                Tile tile,
+                bool[] removed,
+                List<int> result)
+            {
+                for (int layer = tile.layer + 1;
+                     layer <= _maxLayer;
+                     layer++)
+                {
+                    for (int x = tile.x - 1; x <= tile.x + 1; x++)
+                    {
+                        for (int y = tile.y - 1; y <= tile.y + 1; y++)
+                        {
+                            if (TryGet(layer, x, y, out int index) &&
+                                !removed[index])
+                                result.Add(index);
+                        }
+                    }
+                }
+            }
+
+            public void GetLeftBlockers(
+                Tile tile,
+                bool[] removed,
+                List<int> result)
+            {
+                GetSideBlockers(tile, -2, removed, result);
+            }
+
+            public void GetRightBlockers(
+                Tile tile,
+                bool[] removed,
+                List<int> result)
+            {
+                GetSideBlockers(tile, 2, removed, result);
+            }
+
+            private void GetSideBlockers(
+                Tile tile,
+                int dx,
+                bool[] removed,
+                List<int> result)
+            {
+                int x = tile.x + dx;
+
+                for (int y = tile.y - 1; y <= tile.y + 1; y++)
+                {
+                    if (TryGet(tile.layer, x, y, out int index) &&
+                        !removed[index])
+                        result.Add(index);
+                }
+            }
+
             public bool IsLeftBlocked(
                 Tile tile,
                 bool[] removed)

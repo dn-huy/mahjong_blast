@@ -1,11 +1,14 @@
-
-using UnityEngine;
+using System.Collections.Generic;
 
 namespace GamePlay
 {
     public class Validator
     {
-        public static bool Validate(LevelData data)
+        // Replays data.solution as a sequence of single tile clicks, the same
+        // way the game plays it: a click on a free tile either matches a face
+        // waiting in Pending (pair removed) or goes into Pending.
+        // pendingCapacity <= 0 means unlimited Pending (pair-only solutions).
+        public static bool Validate(LevelData data, int pendingCapacity = 0)
         {
             if (data == null || data.tiles == null)
                 return false;
@@ -13,45 +16,48 @@ namespace GamePlay
             if (data.tiles.Count % 2 != 0)
                 return false;
 
-            bool[] removed = new bool[data.tiles.Count];
-
             if (data.solution == null ||
                 data.solution.Count != data.tiles.Count)
                 return false;
 
-            // Tạo GeometryIndex một lần.
-            Geometry.GeometryIndex geometry =
-                Geometry.CreateIndex(data.tiles);
+            int capacity = pendingCapacity > 0 ? pendingCapacity : int.MaxValue;
+            bool[] removed = new bool[data.tiles.Count];
+            List<int> pending = new List<int>();
+            Geometry.GeometryIndex geometry = Geometry.CreateIndex(data.tiles);
 
-            for (int i = 0; i < data.solution.Count; i += 2)
+            for (int i = 0; i < data.solution.Count; i++)
             {
                 int a = data.solution[i];
-                int b = data.solution[i + 1];
 
-                if (a < 0 || b < 0 ||
-                    a >= data.tiles.Count ||
-                    b >= data.tiles.Count ||
-                    a == b)
+                if (a < 0 || a >= data.tiles.Count)
                     return false;
 
-                if (removed[a] || removed[b])
+                if (removed[a])
                     return false;
 
-                if (data.tiles[a].faceId !=
-                    data.tiles[b].faceId)
+                if (!Rules.IsFree(a, data.tiles, removed, geometry))
                     return false;
 
-                if (!Rules.IsFree(
-                        a, data.tiles, removed, geometry) ||
-                    !Rules.IsFree(
-                        b, data.tiles, removed, geometry))
-                    return false;
-
+                int face = data.tiles[a].faceId;
                 removed[a] = true;
-                removed[b] = true;
+
+                int idx = pending.IndexOf(face);
+
+                if (idx >= 0)
+                {
+                    pending.RemoveAt(idx);
+                }
+                else
+                {
+                    pending.Add(face);
+
+                    // The game is lost when Pending is full.
+                    if (pending.Count >= capacity)
+                        return false;
+                }
             }
 
-            return true;
+            return pending.Count == 0;
         }
     }
 }
