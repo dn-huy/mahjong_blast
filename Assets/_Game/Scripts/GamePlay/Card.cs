@@ -1,5 +1,7 @@
+using Base.Helper;
 using Base.Pool2;
 using DG.Tweening;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Rendering;
@@ -10,7 +12,7 @@ namespace GamePlay
     {
         public Tile data { get; private set; }
 
-        [SerializeField] Collider2D _collider;
+        [SerializeField] BoxCollider2D _collider;
 
         [SerializeField] SpriteRenderer _face;
         [SerializeField] SortingGroup _group;
@@ -74,6 +76,10 @@ namespace GamePlay
             }
             _sequence.Append(transform.DOMoveX(_initPos.x, ShakeDurationStep));
         }
+        public void ReturnOrgPositon()
+        {
+            MoveTo(_initPos, 0.2f);
+        }
         public void MoveTo(Vector3 position, float duration, UnityAction onComplete)
         {
             KillTween();
@@ -92,6 +98,21 @@ namespace GamePlay
             transform.DOKill();
             if (_sequence != null)
                 _sequence.Kill();
+        }
+        public List<Card> GetOverlapCards()
+        {
+            Collider2D[] colliders = Physics2D.OverlapBoxAll(transform.position, _collider.size, 0, LayerHelper.GetMask(LayerHelper.CARD));
+            List<Card> cards = new();
+            foreach (Collider2D collider in colliders)
+            {
+                if (collider.TryGetComponent(out Card card) && card != this)
+                    cards.Add(card);
+            }
+            return cards;
+        }
+        public static bool CheckPairMatch(Card card1, Card card2)
+        {
+            return card1.data.faceId == card2.data.faceId;
         }
     }
 }

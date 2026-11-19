@@ -1,0 +1,1697 @@
+fileFormatVersion: 2
+guid: 6b525ece37156aa4783a3f32dcae778e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5402779295819301753
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_0
+  - first:
+      213: 4129412405407379877
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_1
+  - first:
+      213: -8737279271853965593
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_2
+  - first:
+      213: -6044922458472332838
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_3
+  - first:
+      213: -5978974601947664983
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_4
+  - first:
+      213: -8196828218282340269
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_5
+  - first:
+      213: 6473856946388528810
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_6
+  - first:
+      213: 114200113248207524
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_7
+  - first:
+      213: 6276650076165785553
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_8
+  - first:
+      213: -2716907002064539126
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_9
+  - first:
+      213: 5456067090739150782
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_10
+  - first:
+      213: -6684108025869290272
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_11
+  - first:
+      213: -8363453789433533983
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_12
+  - first:
+      213: 4531529710065428558
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_13
+  - first:
+      213: -5119462312956407730
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_14
+  - first:
+      213: 7792940216867935213
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_15
+  - first:
+      213: -5220469021023637507
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_16
+  - first:
+      213: 4190900020794195440
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_17
+  - first:
+      213: -4911104462246911364
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_18
+  - first:
+      213: 3500979109407254648
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_19
+  - first:
+      213: -7479009538002191107
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_20
+  - first:
+      213: -7518893716587583203
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_21
+  - first:
+      213: 6604229136368239436
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_22
+  - first:
+      213: -6253268997991281795
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_23
+  - first:
+      213: -2143862816596107401
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_24
+  - first:
+      213: 2845086742790286549
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_25
+  - first:
+      213: 6558345287537501159
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_26
+  - first:
+      213: -7633454315207433323
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_27
+  - first:
+      213: 9004956031799802573
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_28
+  - first:
+      213: 513833038487991108
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_29
+  - first:
+      213: 1786900720649764204
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_30
+  - first:
+      213: 2772745506697860026
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_31
+  - first:
+      213: 1478813528460697557
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_32
+  - first:
+      213: 7723851456913077848
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_33
+  - first:
+      213: -5449667725465897019
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_34
+  - first:
+      213: 8599406974207778424
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_35
+  - first:
+      213: 7009935117720569230
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_36
+  - first:
+      213: 9174837107720405762
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_37
+  - first:
+      213: -6040332300345342447
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_38
+  - first:
+      213: -5079680880708171154
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_39
+  - first:
+      213: -6685206907276124734
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_40
+  - first:
+      213: 401486544296464129
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_41
+  - first:
+      213: 228956824557072680
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_42
+  - first:
+      213: -422950783456142402
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_43
+  - first:
+      213: 6704483680588938188
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_44
+  - first:
+      213: -4074928950665809161
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_45
+  - first:
+      213: -6390174082462173575
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_46
+  - first:
+      213: 33825707622377354
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_47
+  - first:
+      213: 7426766849390447143
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_48
+  - first:
+      213: 5100242539287566637
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_49
+  - first:
+      213: 5240466601543135
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_50
+  - first:
+      213: 4558059874236519493
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_51
+  - first:
+      213: 1269269797062217776
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_52
+  - first:
+      213: 5289533978681721224
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_53
+  - first:
+      213: -1049954163103748940
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_54
+  - first:
+      213: -2940295643612166738
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_55
+  - first:
+      213: -8216592374212173411
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_56
+  - first:
+      213: -2655368668816808480
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_57
+  - first:
+      213: 2545155851950538470
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_58
+  - first:
+      213: 287983206494854347
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_59
+  - first:
+      213: -5193026171754669919
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_60
+  - first:
+      213: -589684016723206020
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_61
+  - first:
+      213: 1881708090999830043
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_62
+  - first:
+      213: -4290647916674635505
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_63
+  - first:
+      213: -7465623294084465631
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_64
+  - first:
+      213: -7231664265714576667
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_65
+  - first:
+      213: 3988734837873519342
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_66
+  - first:
+      213: 3526572400828570541
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_67
+  - first:
+      213: 1108949018677681220
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_68
+  - first:
+      213: 5393749989682437500
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_69
+  - first:
+      213: -1036014877555176569
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_70
+  - first:
+      213: -3312466241217702653
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_71
+  - first:
+      213: -2035401144098881945
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_72
+  - first:
+      213: 6040911204717737405
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_73
+  - first:
+      213: -3944810896703126697
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_74
+  - first:
+      213: 4782902432169112204
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_75
+  - first:
+      213: -740872617134712772
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_76
+  - first:
+      213: -1793103862269458003
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_77
+  - first:
+      213: 6318442983794356150
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_78
+  - first:
+      213: -6358814393661412115
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_79
+  - first:
+      213: -3077343444828838126
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_80
+  - first:
+      213: -4172747493832784177
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_81
+  - first:
+      213: 8627923484043661237
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_82
+  - first:
+      213: 1584681365096803188
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_83
+  - first:
+      213: -5352929678797118108
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_84
+  - first:
+      213: 3856149821602838934
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_85
+  - first:
+      213: 1899173421718710470
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_86
+  - first:
+      213: -2526546614281367924
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_87
+  - first:
+      213: -2361600061403657202
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_88
+  - first:
+      213: -1390297947740528141
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_89
+  - first:
+      213: -8323261454712669824
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_90
+  - first:
+      213: -5204497300452789145
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_91
+  - first:
+      213: -6891102851489019187
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_92
+  - first:
+      213: -1538725344842754505
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_93
+  - first:
+      213: -8553494683552018497
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_94
+  - first:
+      213: 3066461228179291976
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_95
+  - first:
+      213: -3447507624364289100
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_96
+  - first:
+      213: 3817376990306689716
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_97
+  - first:
+      213: 9077683889344453054
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_98
+  - first:
+      213: 7318734033427755997
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_99
+  - first:
+      213: -2906654723570501147
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_100
+  - first:
+      213: -2973483252839305958
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_101
+  - first:
+      213: 359405667990417075
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_102
+  - first:
+      213: 1321335016782887333
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_103
+  - first:
+      213: 536889540324126748
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_104
+  - first:
+      213: 3523880823145790257
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_105
+  - first:
+      213: -4643286796659637953
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_106
+  - first:
+      213: 6271917598763552974
+    second: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_107
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 12
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 786
+        width: 153
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9730527f4278afa40800000000000000
+      internalID: 5402779295819301753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_1
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 781
+        width: 155
+        height: 189
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a1f56344be9e4930800000000000000
+      internalID: 4129412405407379877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_3
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 785
+        width: 82
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad1c9f72d0f1c1ca0800000000000000
+      internalID: -6044922458472332838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_4
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 811
+        width: 153
+        height: 189
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ada3d9074a660da0800000000000000
+      internalID: -5978974601947664983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_5
+      rect:
+        serializedVersion: 2
+        x: 845
+        y: 803
+        width: 152
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35012640a240f3e80800000000000000
+      internalID: -8196828218282340269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_6
+      rect:
+        serializedVersion: 2
+        x: 1002
+        y: 750
+        width: 137
+        height: 175
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaeee20c792c7d950800000000000000
+      internalID: 6473856946388528810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_8
+      rect:
+        serializedVersion: 2
+        x: 1179
+        y: 722
+        width: 129
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d74a493df32b1750800000000000000
+      internalID: 6276650076165785553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_12
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 610
+        width: 151
+        height: 196
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e96b69071b0feb80800000000000000
+      internalID: -8363453789433533983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_13
+      rect:
+        serializedVersion: 2
+        x: 691
+        y: 610
+        width: 152
+        height: 191
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e482491234a33ee30800000000000000
+      internalID: 4531529710065428558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_14
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 603
+        width: 177
+        height: 177
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e40db33862404f8b0800000000000000
+      internalID: -5119462312956407730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_15
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 584
+        width: 154
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de3d446a6d5162c60800000000000000
+      internalID: 7792940216867935213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_17
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 607
+        width: 177
+        height: 174
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fd7d945d51192a30800000000000000
+      internalID: 4190900020794195440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_18
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 587
+        width: 138
+        height: 180
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c72efe0038048dbb0800000000000000
+      internalID: -4911104462246911364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_19
+      rect:
+        serializedVersion: 2
+        x: 1035
+        y: 562
+        width: 142
+        height: 183
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 878684673f9f59030800000000000000
+      internalID: 3500979109407254648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_23
+      rect:
+        serializedVersion: 2
+        x: 1308
+        y: 524
+        width: 125
+        height: 172
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7b44c14afce739a0800000000000000
+      internalID: -6253268997991281795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_24
+      rect:
+        serializedVersion: 2
+        x: 1433
+        y: 588
+        width: 117
+        height: 191
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77fde9180287f32e0800000000000000
+      internalID: -2143862816596107401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_25
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 399
+        width: 159
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dc20339157cb7720800000000000000
+      internalID: 2845086742790286549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_26
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 386
+        width: 164
+        height: 195
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e3a70a9a4ce30b50800000000000000
+      internalID: 6558345287537501159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_27
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 388
+        width: 154
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59363ec7eb5801690800000000000000
+      internalID: -7633454315207433323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_28
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 412
+        width: 154
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dca3075fcc708fc70800000000000000
+      internalID: 9004956031799802573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_29
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 381
+        width: 152
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 443bfe41d60812700800000000000000
+      internalID: 513833038487991108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_33
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 517
+        width: 120
+        height: 200
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 856ff233af1a03b60800000000000000
+      internalID: 7723851456913077848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_34
+      rect:
+        serializedVersion: 2
+        x: 1481
+        y: 402
+        width: 135
+        height: 181
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c7b1b7c314ee54b0800000000000000
+      internalID: -5449667725465897019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_37
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 407
+        width: 134
+        height: 171
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2034fb53db1935f70800000000000000
+      internalID: 9174837107720405762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_43
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 364
+        width: 141
+        height: 194
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebb9f9ad080612af0800000000000000
+      internalID: -422950783456142402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_44
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 335
+        width: 147
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccb38e7b26c1b0d50800000000000000
+      internalID: 6704483680588938188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_46
+      rect:
+        serializedVersion: 2
+        x: 1759
+        y: 363
+        width: 71
+        height: 173
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9763fe1578a8157a0800000000000000
+      internalID: -6390174082462173575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_47
+      rect:
+        serializedVersion: 2
+        x: 1835
+        y: 362
+        width: 42
+        height: 184
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a87ab174d4c287000800000000000000
+      internalID: 33825707622377354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_52
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 206
+        width: 186
+        height: 187
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0309602d72a5d9110800000000000000
+      internalID: 1269269797062217776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_54
+      rect:
+        serializedVersion: 2
+        x: 573
+        y: 191
+        width: 155
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bc22c56040dd61f0800000000000000
+      internalID: -1049954163103748940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_55
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 383
+        width: 140
+        height: 199
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea54ed3c0b8f137d0800000000000000
+      internalID: -2940295643612166738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_60
+      rect:
+        serializedVersion: 2
+        x: 1337
+        y: 336
+        width: 137
+        height: 183
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a8914be53aaee7b0800000000000000
+      internalID: -5193026171754669919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_62
+      rect:
+        serializedVersion: 2
+        x: 1480
+        y: 220
+        width: 141
+        height: 178
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b16f50ff98b2d1a10800000000000000
+      internalID: 1881708090999830043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_63
+      rect:
+        serializedVersion: 2
+        x: 1626
+        y: 220
+        width: 130
+        height: 183
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f09a65ed37e8474c0800000000000000
+      internalID: -4290647916674635505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_66
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 195
+        width: 186
+        height: 187
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eea2daaa335da5730800000000000000
+      internalID: 3988734837873519342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_67
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 194
+        width: 186
+        height: 187
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dab551af9e6e0f030800000000000000
+      internalID: 3526572400828570541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_69
+      rect:
+        serializedVersion: 2
+        x: 759
+        y: 191
+        width: 185
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7dd94ec9037ada40800000000000000
+      internalID: 5393749989682437500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_70
+      rect:
+        serializedVersion: 2
+        x: 950
+        y: 190
+        width: 168
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78bcd4935f55f91f0800000000000000
+      internalID: -1036014877555176569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_71
+      rect:
+        serializedVersion: 2
+        x: 1263
+        y: 172
+        width: 170
+        height: 158
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 305deb9f081c702d0800000000000000
+      internalID: -3312466241217702653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_74
+      rect:
+        serializedVersion: 2
+        x: 1759
+        y: 184
+        width: 128
+        height: 174
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7538be3d3673149c0800000000000000
+      internalID: -3944810896703126697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_75
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 180
+        height: 200
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c82bac0db68406240800000000000000
+      internalID: 4782902432169112204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_76
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 1
+        width: 188
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c381fdfa744e7b5f0800000000000000
+      internalID: -740872617134712772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_77
+      rect:
+        serializedVersion: 2
+        x: 377
+        y: 1
+        width: 186
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da94c0c998d9d17e0800000000000000
+      internalID: -1793103862269458003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_78
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 0
+        width: 185
+        height: 189
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bf2f9eca6e9fa750800000000000000
+      internalID: 6318442983794356150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_79
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 0
+        width: 185
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: decab29dff3f0c7a0800000000000000
+      internalID: -6358814393661412115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_80
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 0
+        width: 155
+        height: 185
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 217a91ff0741b45d0800000000000000
+      internalID: -3077343444828838126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_84
+      rect:
+        serializedVersion: 2
+        x: 1438
+        y: 0
+        width: 137
+        height: 194
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 465e6a371d296b5b0800000000000000
+      internalID: -5352929678797118108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_87
+      rect:
+        serializedVersion: 2
+        x: 1579
+        y: 1
+        width: 121
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8e0b439d37efecd0800000000000000
+      internalID: -2526546614281367924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_91
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 0
+        width: 135
+        height: 203
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7643804a749e5c7b0800000000000000
+      internalID: -5204497300452789145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_94
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 4
+        width: 163
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbf80b657e1eb4980800000000000000
+      internalID: -8553494683552018497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_98
+      rect:
+        serializedVersion: 2
+        x: 1705
+        y: 0
+        width: 132
+        height: 178
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb999a7d6696afd70800000000000000
+      internalID: 9077683889344453054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_0: 5402779295819301753
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_1: 4129412405407379877
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_10: 5456067090739150782
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_100: -2906654723570501147
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_101: -2973483252839305958
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_102: 359405667990417075
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_103: 1321335016782887333
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_104: 536889540324126748
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_105: 3523880823145790257
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_106: -4643286796659637953
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_107: 6271917598763552974
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_11: -6684108025869290272
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_12: -8363453789433533983
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_13: 4531529710065428558
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_14: -5119462312956407730
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_15: 7792940216867935213
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_16: -5220469021023637507
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_17: 4190900020794195440
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_18: -4911104462246911364
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_19: 3500979109407254648
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_2: -8737279271853965593
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_20: -7479009538002191107
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_21: -7518893716587583203
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_22: 6604229136368239436
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_23: -6253268997991281795
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_24: -2143862816596107401
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_25: 2845086742790286549
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_26: 6558345287537501159
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_27: -7633454315207433323
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_28: 9004956031799802573
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_29: 513833038487991108
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_3: -6044922458472332838
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_30: 1786900720649764204
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_31: 2772745506697860026
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_32: 1478813528460697557
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_33: 7723851456913077848
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_34: -5449667725465897019
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_35: 8599406974207778424
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_36: 7009935117720569230
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_37: 9174837107720405762
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_38: -6040332300345342447
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_39: -5079680880708171154
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_4: -5978974601947664983
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_40: -6685206907276124734
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_41: 401486544296464129
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_42: 228956824557072680
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_43: -422950783456142402
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_44: 6704483680588938188
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_45: -4074928950665809161
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_46: -6390174082462173575
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_47: 33825707622377354
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_48: 7426766849390447143
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_49: 5100242539287566637
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_5: -8196828218282340269
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_50: 5240466601543135
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_51: 4558059874236519493
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_52: 1269269797062217776
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_53: 5289533978681721224
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_54: -1049954163103748940
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_55: -2940295643612166738
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_56: -8216592374212173411
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_57: -2655368668816808480
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_58: 2545155851950538470
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_59: 287983206494854347
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_6: 6473856946388528810
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_60: -5193026171754669919
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_61: -589684016723206020
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_62: 1881708090999830043
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_63: -4290647916674635505
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_64: -7465623294084465631
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_65: -7231664265714576667
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_66: 3988734837873519342
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_67: 3526572400828570541
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_68: 1108949018677681220
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_69: 5393749989682437500
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_7: 114200113248207524
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_70: -1036014877555176569
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_71: -3312466241217702653
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_72: -2035401144098881945
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_73: 6040911204717737405
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_74: -3944810896703126697
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_75: 4782902432169112204
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_76: -740872617134712772
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_77: -1793103862269458003
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_78: 6318442983794356150
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_79: -6358814393661412115
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_8: 6276650076165785553
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_80: -3077343444828838126
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_81: -4172747493832784177
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_82: 8627923484043661237
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_83: 1584681365096803188
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_84: -5352929678797118108
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_85: 3856149821602838934
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_86: 1899173421718710470
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_87: -2526546614281367924
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_88: -2361600061403657202
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_89: -1390297947740528141
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_9: -2716907002064539126
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_90: -8323261454712669824
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_91: -5204497300452789145
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_92: -6891102851489019187
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_93: -1538725344842754505
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_94: -8553494683552018497
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_95: 3066461228179291976
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_96: -3447507624364289100
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_97: 3817376990306689716
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_98: 9077683889344453054
+      sactx-0-2048x1024-ASTC 4x4-SlideCard-386b09ab_99: 7318734033427755997
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

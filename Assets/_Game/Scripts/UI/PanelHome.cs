@@ -6,10 +6,12 @@ using UnityEngine.UI;
 public class PanelHome : UIPanelBase
 {
     [SerializeField] Button _btPlay;
+    [SerializeField] Button _btSetting;
 
     private void Start()
     {
         _btPlay.onClick.AddListener(OnClickPlay);
+        _btSetting.onClick.AddListener(OnClickSetting);
     }
     void OnClickPlay()
     {
@@ -20,6 +22,13 @@ public class PanelHome : UIPanelBase
             {
                 //asyncOp.allowSceneActivation = true;
             });
+        });
+    }
+    void OnClickSetting()
+    {
+        UIHelper.SingleInteractUI(() =>
+        {
+            UIManager.instance.Show<PanelSetting>();
         });
     }
 }

@@ -38,16 +38,16 @@ namespace GamePlay
 
             card.ViewHint(false);
 
-            BoardManager.instance.SelectTile(card.data.id);
+            BoardManager.instance.RemoveTile(card.data.id);
 
             // Kiểm tra ghép đôi
             for (int i = 0; i < _pendingCards.Count; i++)
             {
-                if (_pendingCards[i].data.faceId == card.data.faceId)
+                if (Card.CheckPairMatch(_pendingCards[i], card))
                 {
                     Card matchedCard = _pendingCards[i];
 
-                    card.MoveTo(matchedCard.transform.position, CardMoveTime, () =>
+                    card.MoveTo(_slots[i].position, CardMoveTime, () =>
                     {
                         BoardManager.instance.RemovePair(card.data.id, matchedCard.data.id);
                     });
@@ -112,6 +112,10 @@ namespace GamePlay
             }
 
             return result;
+        }
+        public int EmptySlotCount()
+        {
+            return maxCapacity - _pendingCards.Count;
         }
     }
 }

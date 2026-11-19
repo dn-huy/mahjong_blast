@@ -17,7 +17,10 @@ public class CardCollectionSO : ScriptableObject
     }
     public CardInfo GetCardInfo(int id)
     {
-        return _cardList[id];
+        if (id < _cardList.Length && id >= 0)
+            return _cardList[id];
+        else
+            return GetRandomCardInfo();
     }
     public CardInfo GetRandomCardInfo()
     {
@@ -26,13 +29,13 @@ public class CardCollectionSO : ScriptableObject
 }
 public class CardInfo
 {
-    int _id;
-    public int id => _id;
+    int _faceId;
+    public int faceId => _faceId;
     Sprite _image;
     public Sprite image => _image;
-    public CardInfo(int id, Sprite image)
+    public CardInfo(int faceId, Sprite image)
     {
-        _id = id;
+        _faceId = faceId;
         _image = image;
     }
 }

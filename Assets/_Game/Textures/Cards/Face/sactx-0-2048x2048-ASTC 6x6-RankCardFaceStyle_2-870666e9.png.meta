@@ -1,0 +1,1693 @@
+fileFormatVersion: 2
+guid: 550e3d66d0a3ccc4c8c26a25a899a43b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 222504018903280040
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_0
+  - first:
+      213: -7384849179061241152
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_1
+  - first:
+      213: -9127240195783070586
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_2
+  - first:
+      213: -7685401739276727153
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_3
+  - first:
+      213: 7177427148117708190
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_4
+  - first:
+      213: 1567624720626203730
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_5
+  - first:
+      213: -1198629121049224722
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_6
+  - first:
+      213: -3245141423426517586
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_7
+  - first:
+      213: 2544469736803142125
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_8
+  - first:
+      213: 8715346049226659565
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_9
+  - first:
+      213: 9215146010296666655
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_10
+  - first:
+      213: -175571201279698478
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_11
+  - first:
+      213: 950594796635180183
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_12
+  - first:
+      213: -53284557388231381
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_13
+  - first:
+      213: 4609440561374718220
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_14
+  - first:
+      213: 6496645369555809865
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_15
+  - first:
+      213: -7288355670753117377
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_16
+  - first:
+      213: 3976713920457318534
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_17
+  - first:
+      213: 3041227575108102074
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_18
+  - first:
+      213: 2390960501593322672
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_19
+  - first:
+      213: -369385746084912890
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_20
+  - first:
+      213: -3579111008126647008
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_21
+  - first:
+      213: 6282459263250799599
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_22
+  - first:
+      213: 7068845463845224555
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_23
+  - first:
+      213: 4933005618783279004
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_24
+  - first:
+      213: -2776981462549545231
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_25
+  - first:
+      213: -8196706837143684688
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_26
+  - first:
+      213: 6690546534784161923
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_27
+  - first:
+      213: 2139697428592589059
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_28
+  - first:
+      213: -4603532460693251417
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_29
+  - first:
+      213: 2890187157483026231
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_30
+  - first:
+      213: 6188099426474055696
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_31
+  - first:
+      213: 9219651704662414372
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_32
+  - first:
+      213: 1736455834953299562
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_33
+  - first:
+      213: 1694122217088313330
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_34
+  - first:
+      213: 1875980740346554855
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_35
+  - first:
+      213: 8260991508264203880
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_36
+  - first:
+      213: 3760784731202083553
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_37
+  - first:
+      213: 8340972751416231232
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_38
+  - first:
+      213: -1560157280942397124
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_39
+  - first:
+      213: 4804905486440860686
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_40
+  - first:
+      213: -4762354194557409717
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_41
+  - first:
+      213: 252810360935120372
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_42
+  - first:
+      213: -1153192489089645930
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_43
+  - first:
+      213: -7067715883504958495
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_44
+  - first:
+      213: 3822323737768946055
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_45
+  - first:
+      213: 3568035351386814573
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_46
+  - first:
+      213: 3940942733827425549
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_47
+  - first:
+      213: 2204955396030959964
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_48
+  - first:
+      213: -1530626705739989746
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_49
+  - first:
+      213: -6240501764703883621
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_50
+  - first:
+      213: 4001636348325137697
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_51
+  - first:
+      213: -8225468257934246564
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_52
+  - first:
+      213: -8919797738671647462
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_53
+  - first:
+      213: 6694545258627494716
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_54
+  - first:
+      213: -293695225923497896
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_55
+  - first:
+      213: 7615056619746536392
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_56
+  - first:
+      213: 2220296909765892702
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_57
+  - first:
+      213: 7244727929398973881
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_58
+  - first:
+      213: 6551315950851698468
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_59
+  - first:
+      213: 8540505515499004069
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_60
+  - first:
+      213: -5572668480433099041
+    second: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_61
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 12
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1357
+        width: 421
+        height: 252
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a9a3dfe93e761300800000000000000
+      internalID: 222504018903280040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_1
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 1453
+        width: 155
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ca383a5cceb38990800000000000000
+      internalID: -7384849179061241152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_2
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 1393
+        width: 118
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68ceeae6667855180800000000000000
+      internalID: -9127240195783070586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_3
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 1393
+        width: 20
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8ccd3e46d7f75590800000000000000
+      internalID: -7685401739276727153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_4
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 1375
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9d0dcca6f75b9360800000000000000
+      internalID: 7177427148117708190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_5
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 1338
+        width: 206
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25cbb06b06251c510800000000000000
+      internalID: 1567624720626203730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_6
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 1338
+        width: 44
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee91c6e3a2d9d5fe0800000000000000
+      internalID: -1198629121049224722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_7
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 1338
+        width: 56
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea5c1c2a111f6f2d0800000000000000
+      internalID: -3245141423426517586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_8
+      rect:
+        serializedVersion: 2
+        x: 857
+        y: 1115
+        width: 206
+        height: 224
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de902e39eb5cf4320800000000000000
+      internalID: 2544469736803142125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_9
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 1121
+        width: 175
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de652ce4e0123f870800000000000000
+      internalID: 8715346049226659565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_10
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 1127
+        width: 145
+        height: 171
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1a4711f876c2ef70800000000000000
+      internalID: 9215146010296666655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_11
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 1119
+        width: 194
+        height: 179
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d95fe23cee309df0800000000000000
+      internalID: -175571201279698478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_12
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 1109
+        width: 174
+        height: 206
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79c46ca5ee0313d00800000000000000
+      internalID: 950594796635180183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_13
+      rect:
+        serializedVersion: 2
+        x: 1073
+        y: 1069
+        width: 44
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2d4cd43af1b24ff0800000000000000
+      internalID: -53284557388231381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_14
+      rect:
+        serializedVersion: 2
+        x: 1211
+        y: 1069
+        width: 62
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c09640ac4c508ff30800000000000000
+      internalID: 4609440561374718220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_15
+      rect:
+        serializedVersion: 2
+        x: 1283
+        y: 1068
+        width: 206
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9467f0cfa88b82a50800000000000000
+      internalID: 6496645369555809865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_16
+      rect:
+        serializedVersion: 2
+        x: 1499
+        y: 1069
+        width: 44
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3b7e00022f8ada90800000000000000
+      internalID: -7288355670753117377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_17
+      rect:
+        serializedVersion: 2
+        x: 1649
+        y: 1069
+        width: 56
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 680a53abd30203730800000000000000
+      internalID: 3976713920457318534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_18
+      rect:
+        serializedVersion: 2
+        x: 857
+        y: 1061
+        width: 206
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab7e07fcd5c943a20800000000000000
+      internalID: 3041227575108102074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_19
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 849
+        width: 138
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b4b57988e56e2120800000000000000
+      internalID: 2390960501593322672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_20
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 848
+        width: 170
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 601248bfe9dafdaf0800000000000000
+      internalID: -369385746084912890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_21
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 964
+        width: 48
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 025cbe44081745ec0800000000000000
+      internalID: -3579111008126647008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_22
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 845
+        width: 121
+        height: 195
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: feb1dedf967cf2750800000000000000
+      internalID: 6282459263250799599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_23
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 852
+        width: 162
+        height: 190
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6040ac3f75991260800000000000000
+      internalID: 7068845463845224555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_24
+      rect:
+        serializedVersion: 2
+        x: 857
+        y: 797
+        width: 632
+        height: 251
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c97559e597e857440800000000000000
+      internalID: 4933005618783279004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_25
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 851
+        width: 181
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1feb3e8a21e2679d0800000000000000
+      internalID: -2776981462549545231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_26
+      rect:
+        serializedVersion: 2
+        x: 1507
+        y: 839
+        width: 176
+        height: 206
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b9f8044f827f3e80800000000000000
+      internalID: -8196706837143684688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_27
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 571
+        width: 141
+        height: 206
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 388d70710a899dc50800000000000000
+      internalID: 6690546534784161923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_28
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 664
+        width: 137
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 309f316897bb1bd10800000000000000
+      internalID: 2139697428592589059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_29
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 568
+        width: 188
+        height: 213
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7aa16681e97fc10c0800000000000000
+      internalID: -4603532460693251417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_30
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 573
+        width: 139
+        height: 196
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 737fb2828e10c1820800000000000000
+      internalID: 2890187157483026231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_31
+      rect:
+        serializedVersion: 2
+        x: 867
+        y: 585
+        width: 194
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 018d8c574ab80e550800000000000000
+      internalID: 6188099426474055696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_32
+      rect:
+        serializedVersion: 2
+        x: 1098
+        y: 666
+        width: 139
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4245a39a068c2ff70800000000000000
+      internalID: 9219651704662414372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_33
+      rect:
+        serializedVersion: 2
+        x: 1529
+        y: 695
+        width: 43
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a66bb8ab161291810800000000000000
+      internalID: 1736455834953299562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_34
+      rect:
+        serializedVersion: 2
+        x: 1535
+        y: 581
+        width: 112
+        height: 195
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f765ab3e2bb28710800000000000000
+      internalID: 1694122217088313330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_35
+      rect:
+        serializedVersion: 2
+        x: 1709
+        y: 569
+        width: 206
+        height: 236
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e9a4d14b82d80a10800000000000000
+      internalID: 1875980740346554855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_36
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 587
+        width: 110
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8663b961200f4a270800000000000000
+      internalID: 8260991508264203880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_37
+      rect:
+        serializedVersion: 2
+        x: 1110
+        y: 586
+        width: 115
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ea530c99cdf03430800000000000000
+      internalID: 3760784731202083553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_38
+      rect:
+        serializedVersion: 2
+        x: 1283
+        y: 534
+        width: 92
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0458069668611c370800000000000000
+      internalID: 8340972751416231232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_39
+      rect:
+        serializedVersion: 2
+        x: 1385
+        y: 534
+        width: 104
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3960b31835395ae0800000000000000
+      internalID: -1560157280942397124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_40
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 305
+        width: 174
+        height: 206
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0c02aa15147ea240800000000000000
+      internalID: 4804905486440860686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_41
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 320
+        width: 157
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4660d29718b8edb0800000000000000
+      internalID: -4762354194557409717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_42
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 297
+        width: 178
+        height: 200
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fd731f0fa9228300800000000000000
+      internalID: 252810360935120372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_43
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 321
+        width: 147
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 692c9228a890fffe0800000000000000
+      internalID: -1153192489089645930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_44
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 310
+        width: 132
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e30d4ea9dd6aed90800000000000000
+      internalID: -7067715883504958495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_45
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 297
+        width: 188
+        height: 219
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 789e24e103f9b0530800000000000000
+      internalID: 3822323737768946055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_46
+      rect:
+        serializedVersion: 2
+        x: 1301
+        y: 291
+        width: 152
+        height: 211
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6872717f35348130800000000000000
+      internalID: 3568035351386814573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_47
+      rect:
+        serializedVersion: 2
+        x: 1503
+        y: 291
+        width: 172
+        height: 205
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d05c0f1598a01b630800000000000000
+      internalID: 3940942733827425549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_48
+      rect:
+        serializedVersion: 2
+        x: 1679
+        y: 419
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5191061043999e10800000000000000
+      internalID: 2204955396030959964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_49
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 309
+        width: 156
+        height: 203
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0d34a8ee1f12cae0800000000000000
+      internalID: -1530626705739989746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_50
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 29
+        width: 185
+        height: 216
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9e60a665b84569a0800000000000000
+      internalID: -6240501764703883621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_51
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 51
+        width: 159
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12d0636ae0ba88730800000000000000
+      internalID: 4001636348325137697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_52
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 111
+        width: 164
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5df396233449dd80800000000000000
+      internalID: -8225468257934246564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_53
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 38
+        width: 144
+        height: 209
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a15d42e3733863480800000000000000
+      internalID: -8919797738671647462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_54
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 39
+        width: 138
+        height: 193
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c337449817dc7ec50800000000000000
+      internalID: 6694545258627494716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_55
+      rect:
+        serializedVersion: 2
+        x: 1097
+        y: 160
+        width: 56
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8501a928fb59cebf0800000000000000
+      internalID: -293695225923497896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_56
+      rect:
+        serializedVersion: 2
+        x: 1106
+        y: 38
+        width: 150
+        height: 222
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cbaa7c36ad1ea960800000000000000
+      internalID: 7615056619746536392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_57
+      rect:
+        serializedVersion: 2
+        x: 1295
+        y: 47
+        width: 175
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5a5e7a964410de10800000000000000
+      internalID: 2220296909765892702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_58
+      rect:
+        serializedVersion: 2
+        x: 1506
+        y: 32
+        width: 181
+        height: 213
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b55d26eaa17a8460800000000000000
+      internalID: 7244727929398973881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_59
+      rect:
+        serializedVersion: 2
+        x: 1724
+        y: 35
+        width: 173
+        height: 206
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42faddd9523faea50800000000000000
+      internalID: 6551315950851698468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_60
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 46
+        width: 129
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a0259d4488f58670800000000000000
+      internalID: 8540505515499004069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sactx-0-2048x2048-ASTC 6x6-RankCardFaceStyle_2-870666e9_61
+      rect:
+        serializedVersion: 2
+        x: 1099
+        y: 41
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdee4c4da87e9a2b0800000000000000
+      internalID: -5572668480433099041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

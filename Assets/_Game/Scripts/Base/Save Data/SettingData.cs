@@ -24,6 +24,21 @@ namespace Base
             get => ES3.Load("MasterSound", FilePath, true);
             set => ES3.Save("MasterSound", value, FilePath);
         }
+        public bool highlightActiveCard
+        {
+            get => LoadValue("Highlight_active_card", false);
+            set => SaveValue("Highlight_active_card", value);
+        }
+        public bool selectPair
+        {
+            get => LoadValue("Select_pair", false);
+            set => SaveValue("Select_pair", value);
+        }
+        public bool dragCard
+        {
+            get => LoadValue("Drag_card", false);
+            set => SaveValue("Drag_card", value);
+        }
         public SettingData()
         {
             HapticManager.SetHaptic(haptic);

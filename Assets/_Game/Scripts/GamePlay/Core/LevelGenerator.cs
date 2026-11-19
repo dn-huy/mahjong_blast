@@ -50,7 +50,7 @@ namespace GamePlay
                 if (tiles == null || tiles.Count != config.totalPair * 2)
                     continue;
 
-                AssignRandomFaces(tiles, random);
+                AssignFaces(tiles, random);
 
                 LevelData data = new LevelData
                 {
@@ -498,33 +498,7 @@ namespace GamePlay
             return true;
         }
 
-        private void AssignFaces(
-            List<Tile> tiles,
-            List<int> solution,
-            System.Random random)
-        {
-            int pairCount = solution.Count / 2;
-            List<int> faces = new List<int>();
-            CardCollectionSO collection = GetCardCollection();
-
-            for (int i = 0; i < pairCount; i++)
-                faces.Add(collection.GetRandomCardInfo().id);
-
-            Shuffle(faces, random);
-
-            for (int i = 0; i < pairCount; i++)
-            {
-                int a = solution[i * 2];
-                int b = solution[i * 2 + 1];
-
-                tiles[a].faceId = faces[i];
-                tiles[b].faceId = faces[i];
-            }
-        }
-
-        private void AssignRandomFaces(
-            List<Tile> tiles,
-            System.Random random)
+        private void AssignFaces(List<Tile> tiles, System.Random random)
         {
             CardCollectionSO collection = GetCardCollection();
             int pairCount = tiles.Count / 2;
@@ -532,7 +506,7 @@ namespace GamePlay
 
             for (int i = 0; i < pairCount; i++)
             {
-                int faceId = collection.GetRandomCardInfo().id;
+                int faceId = collection.GetCardInfo(i).faceId;
                 faces.Add(faceId);
                 faces.Add(faceId);
             }

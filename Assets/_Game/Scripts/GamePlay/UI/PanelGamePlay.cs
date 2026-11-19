@@ -20,7 +20,7 @@ namespace GamePlay
         {
             UIHelper.SingleInteractUI(() =>
             {
-                UIManager.instance.Show<PanelSetting>();
+                UIManager.instance.Show<PanelSettingGamePlay>();
             });
         }
         void OnClickHome()

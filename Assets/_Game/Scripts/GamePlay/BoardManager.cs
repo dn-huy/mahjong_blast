@@ -27,6 +27,7 @@ namespace GamePlay
         private Geometry.GeometryIndex _geometry;
         List<Card> _blockedCache = new();
         private readonly List<int> _blockerIds = new();
+        [SerializeField] StimulationManager _stimulationManager;
         private void Start()
         {
             _config = GlobalObject.instance.dataManager.gamePlayConfigSO;
@@ -37,6 +38,7 @@ namespace GamePlay
         {
             GamePlayEvent.GameLose += OnGameLose;
             GamePlayEvent.GameWin += OnGameWin;
+            GamePlayEvent.HighlightActiveCard += OnHighlightActiveCard;
 
             if (_hintController != null)
                 _hintController.HintFound += OnHintFound;
@@ -46,6 +48,7 @@ namespace GamePlay
         {
             GamePlayEvent.GameLose -= OnGameLose;
             GamePlayEvent.GameWin -= OnGameWin;
+            GamePlayEvent.HighlightActiveCard -= OnHighlightActiveCard;
 
             if (_hintController != null)
                 _hintController.HintFound -= OnHintFound;
@@ -80,7 +83,10 @@ namespace GamePlay
             if (_cards[id2] != null)
                 _cards[id2].ViewHint(true);
         }
-
+        void OnHighlightActiveCard(bool enable)
+        {
+            ShowBlockedCards(enable);
+        }
         #endregion
 
         [Button]
@@ -139,6 +145,7 @@ namespace GamePlay
 
             SpawnBoard();
             GamePlayEvent.LevelStart?.Invoke();
+            ShowBlockedCards(GlobalObject.instance.dataManager.settingData.highlightActiveCard);
         }
 
         private void SpawnBoard()
@@ -186,7 +193,7 @@ namespace GamePlay
             );
         }
 
-        public void OnTileClicked(Card card)
+        public void SelectCard(Card card)
         {
             if (card == null || _removed == null)
                 return;
@@ -209,18 +216,28 @@ namespace GamePlay
             }
 
             SoundManager.instance.PlayAudioOnce(SFXEnum.SelectCard);
+            HapticManager.PlayHaptic();
             _pendingController.AddCard(card);
             CheckBlockedCache();
         }
+        public bool SelectCardPair(Card card1, Card card2)
+        {
+            if (_pendingController.EmptySlotCount() < 2)
+                return false;
 
-        public void SelectTile(int index)
+            SelectCard(card1);
+            SelectCard(card2);
+            return true;
+        }
+
+        public void RemoveTile(int index)
         {
             if (_removed == null || index < 0 || index >= _removed.Length)
                 return;
 
             _removed[index] = true;
         }
-        bool IsCardFree(Card card)
+        public bool IsCardFree(Card card)
         {
             return Rules.IsFree(card.data.id, _levelData.tiles, _removed, _geometry);
         }
@@ -244,7 +261,7 @@ namespace GamePlay
             if (_cards[id2] != null)
                 _cards[id2].Remove();
             SoundManager.instance.PlayAudioOnce(SFXEnum.PairComplete);
-
+            _stimulationManager.Show();
             CheckWin();
         }
 
@@ -453,6 +470,18 @@ namespace GamePlay
                     _blockedCache.RemoveAt(i);
                 }
             }
+        }
+        void ShowBlockedCards(bool isShow)
+        {
+            foreach (Card card in _cards)
+            {
+                if (card != null && IsCardFree(card) == false)
+                {
+                    card.ViewBlocked(isShow);
+                }
+            }
+            foreach (Card card in _blockedCache)
+                card.ViewBlocked(true);
         }
     }
 }
