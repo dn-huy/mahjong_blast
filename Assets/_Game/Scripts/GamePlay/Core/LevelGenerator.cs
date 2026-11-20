@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace GamePlay
@@ -30,7 +31,7 @@ namespace GamePlay
                 return null;
             }
 
-            int difficulty = Mathf.Clamp(config.difficulty, 1, 5);
+            int difficulty = config.GetDifficulty(GlobalObject.instance.dataManager.gameData.level);
             LevelData fallbackData = null;
 
             // searchLimit is the total solver budget for one board generation,
@@ -54,7 +55,6 @@ namespace GamePlay
 
                 LevelData data = new LevelData
                 {
-                    level = config.level,
                     seed = seed,
                     tiles = tiles,
                     solution = new List<int>()
@@ -86,7 +86,6 @@ namespace GamePlay
                 data.solution = solver.GetSolution();
 
                 Debug.Log(
-                    $"Generated solvable Level {config.level} | " +
                     $"Difficulty: {difficulty} | " +
                     $"Tiles: {tiles.Count} | " +
                     $"Search: {solver.SearchCount}"

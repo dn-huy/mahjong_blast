@@ -20,6 +20,11 @@ namespace GamePlay
         [SerializeField] SpriteRenderer _shadow;
         [SerializeField] GameObject _hintEffect;
         [SerializeField] GameObject _blockedEffect;
+        [SerializeField] Transform _rightEdge;
+        public Vector3 rightEgdePos => _rightEdge.position;
+        [SerializeField] Transform _leftEdge;
+        public Vector3 leftEdgePos => _leftEdge.position;
+
         Vector3 _initPos;
         const float ShakeOffset = 0.5f;
         const float ShakeDurationStep = 0.1f;
@@ -76,22 +81,64 @@ namespace GamePlay
             }
             _sequence.Append(transform.DOMoveX(_initPos.x, ShakeDurationStep));
         }
+        public Vector3 homePosition => _initPos;
+
+        // Trượt từ ngoài màn hình (startX) về vị trí gốc.
+        public void PlaySlideIn(float startX, float duration, float delay)
+        {
+            KillTween();
+            SetInteractable(false);
+
+            Vector3 start = _initPos;
+            start.x = startX;
+            transform.position = start;
+
+            transform.DOMove(_initPos, duration)
+                .SetDelay(delay)
+                .SetEase(Ease.OutCubic)
+                .SetLink(gameObject)
+                .OnComplete(() => SetInteractable(true));
+        }
+
+        // Trượt từ vị trí hiện tại ra ngoài màn hình (endX).
+        public void PlaySlideOut(float endX, float duration, float delay)
+        {
+            KillTween();
+            SetInteractable(false);
+
+            Vector3 end = transform.position;
+            end.x = endX;
+
+            transform.DOMove(end, duration)
+                .SetDelay(delay)
+                .SetEase(Ease.InCubic)
+                .SetLink(gameObject);
+        }
+
         public void ReturnOrgPositon()
         {
             MoveTo(_initPos, 0.2f);
         }
-        public void MoveTo(Vector3 position, float duration, UnityAction onComplete)
+        public Tween MoveTo(Vector3 position, float duration, UnityAction onComplete)
         {
             KillTween();
-            transform.DOMove(position, duration).OnComplete(() =>
+            return transform.DOMove(position, duration).OnComplete(() =>
             {
                 onComplete?.Invoke();
             });
         }
-        public void MoveTo(Vector3 position, float duration)
+        public Tween MoveTo(Vector3 position, float duration, Ease ease = Ease.OutQuad)
         {
             KillTween();
-            transform.DOMove(position, duration);
+            return transform.DOMove(position, duration).SetEase(ease);
+        }
+        public Tween MoveTo(Vector3 position, float duration, Ease ease, UnityAction onComplete)
+        {
+            KillTween();
+            return transform.DOMove(position, duration).SetEase(ease).OnComplete(() =>
+            {
+                onComplete?.Invoke();
+            });
         }
         void KillTween()
         {
@@ -113,6 +160,14 @@ namespace GamePlay
         public static bool CheckPairMatch(Card card1, Card card2)
         {
             return card1.data.faceId == card2.data.faceId;
+        }
+        public Vector3 GetRightEdgeOffset()
+        {
+            return transform.position - rightEgdePos;
+        }
+        public Vector3 GetLeftEdgeOffset()
+        {
+            return transform.position - leftEdgePos;
         }
     }
 }

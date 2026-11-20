@@ -6,7 +6,6 @@ namespace GamePlay
     [Serializable]
     public class LevelData
     {
-        public int level;
         public int seed;
 
         public List<Tile> tiles = new List<Tile>();

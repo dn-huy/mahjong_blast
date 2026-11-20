@@ -12,10 +12,12 @@ namespace Base
         public CardCollectionSO cardCollectionSO => _cardCollectionSO;
         [SerializeField] GamePlayConfigSO _gamePlayConfigSO;
         public GamePlayConfigSO gamePlayConfigSO => _gamePlayConfigSO;
+        public GameData gameData { get; private set; }
         private void Awake()
         {
             _settingData = new();
             _globalVar = new();
+            gameData = new();
         }
     }
 }

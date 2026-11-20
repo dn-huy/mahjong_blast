@@ -27,6 +27,14 @@ namespace GamePlay
         private Geometry.GeometryIndex _geometry;
         List<Card> _blockedCache = new();
         private readonly List<int> _blockerIds = new();
+
+        [Header("Slide Effect")]
+        [SerializeField] private float _slideDuration = 0.45f;
+        [SerializeField] private float _slideOutDuration = 0.25f;
+        [SerializeField] private float _slideLayerDelay = 0.06f;
+
+        private bool _isAnimating;
+        private Tween _effectTween;
         [SerializeField] StimulationManager _stimulationManager;
         private void Start()
         {
@@ -92,6 +100,7 @@ namespace GamePlay
         [Button]
         public void GenerateLevel()
         {
+            KillEffect();
             _blockedCache.Clear();
             if (_config == null)
                 _config = GlobalObject.instance.dataManager.gamePlayConfigSO;
@@ -144,6 +153,7 @@ namespace GamePlay
             _geometry = Geometry.CreateIndex(_levelData.tiles);
 
             SpawnBoard();
+            PlaySpawnEffect();
             GamePlayEvent.LevelStart?.Invoke();
             ShowBlockedCards(GlobalObject.instance.dataManager.settingData.highlightActiveCard);
         }
@@ -208,10 +218,7 @@ namespace GamePlay
                 SoundManager.instance.PlayAudioOnce(SFXEnum.CardIsBlocked);
                 HapticManager.PlayHaptic(Lofelt.NiceVibrations.HapticPatterns.PresetType.MediumImpact);
                 AddToBlockedCache(card);
-                List<Card> blockedList = GetBlockingCards(card, true);
-                foreach (Card block in blockedList)
-                    block.Shake();
-                card.Shake();
+                ShowWarningBlocked(card);
                 return;
             }
 
@@ -229,7 +236,13 @@ namespace GamePlay
             SelectCard(card2);
             return true;
         }
-
+        public void ShowWarningBlocked(Card card)
+        {
+            List<Card> blockedList = GetBlockingCards(card, true);
+            foreach (Card block in blockedList)
+                block.Shake();
+            card.Shake();
+        }
         public void RemoveTile(int index)
         {
             if (_removed == null || index < 0 || index >= _removed.Length)
@@ -275,7 +288,7 @@ namespace GamePlay
                 if (!value)
                     return;
             }
-
+            GlobalObject.instance.dataManager.gameData.level++;
             GamePlayEvent.GameWin?.Invoke();
         }
 
@@ -337,7 +350,7 @@ namespace GamePlay
         [Button]
         public void ShuffleBoard()
         {
-            if (_levelData == null || _removed == null || _pendingController == null)
+            if (_levelData == null || _removed == null || _pendingController == null || _isAnimating)
                 return;
 
             bool success = SuffleController.Shuffle(
@@ -357,7 +370,115 @@ namespace GamePlay
                 return;
             }
 
-            RefreshBoardFaces();
+            PlayShuffleEffect();
+        }
+
+        private void KillEffect()
+        {
+            _effectTween?.Kill();
+            _effectTween = null;
+            _isAnimating = false;
+        }
+
+        private void PlaySpawnEffect()
+        {
+            _isAnimating = true;
+            float total = SlideInAll();
+
+            _effectTween = DOVirtual
+                .DelayedCall(total, () => _isAnimating = false, false)
+                .SetLink(gameObject);
+        }
+
+        private void PlayShuffleEffect()
+        {
+            _isAnimating = true;
+            float outTime = SlideOutAll();
+
+            _effectTween = DOVirtual.DelayedCall(outTime, () =>
+            {
+                // Card đã ra ngoài màn hình nên đổi mặt bài lúc này.
+                RefreshBoardFaces();
+
+                float inTime = SlideInAll();
+                _effectTween = DOVirtual
+                    .DelayedCall(inTime, () => _isAnimating = false, false)
+                    .SetLink(gameObject);
+            }, false).SetLink(gameObject);
+        }
+
+        // Trả về tổng thời gian hiệu ứng.
+        private float SlideInAll()
+        {
+            float total = 0f;
+
+            foreach (Tile tile in _levelData.tiles)
+            {
+                if (_removed[tile.id])
+                    continue;
+
+                Card card = _cards[tile.id];
+
+                if (card == null)
+                    continue;
+
+                float delay = tile.layer * _slideLayerDelay;
+                card.PlaySlideIn(GetOffscreenX(IsLeftSide(card)), _slideDuration, delay);
+                total = Mathf.Max(total, delay + _slideDuration);
+            }
+
+            return total;
+        }
+
+        private float SlideOutAll()
+        {
+            int maxLayer = 0;
+
+            foreach (Tile tile in _levelData.tiles)
+                maxLayer = Mathf.Max(maxLayer, tile.layer);
+
+            float total = 0f;
+
+            foreach (Tile tile in _levelData.tiles)
+            {
+                if (_removed[tile.id])
+                    continue;
+
+                Card card = _cards[tile.id];
+
+                if (card == null)
+                    continue;
+
+                // Layer cao ra trước.
+                float delay = (maxLayer - tile.layer) * _slideLayerDelay;
+                card.PlaySlideOut(GetOffscreenX(IsLeftSide(card)), _slideOutDuration, delay);
+                total = Mathf.Max(total, delay + _slideOutDuration);
+            }
+
+            return total;
+        }
+
+        private bool IsLeftSide(Card card)
+        {
+            float dx = card.homePosition.x - _center.position.x;
+
+            // Cột giữa: chia đều hai bên theo id.
+            if (Mathf.Abs(dx) < 0.01f)
+                return card.data.id % 2 == 0;
+
+            return dx < 0f;
+        }
+
+        private float GetOffscreenX(bool leftSide)
+        {
+            Camera cam = Camera.main;
+            float halfWidth = cam != null ? cam.orthographicSize * cam.aspect : 10f;
+            float camX = cam != null ? cam.transform.position.x : 0f;
+            float margin = _config.tileWidth;
+
+            return leftSide
+                ? camX - halfWidth - margin
+                : camX + halfWidth + margin;
         }
 
         private void RefreshBoardFaces()

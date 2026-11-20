@@ -3,9 +3,8 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "GamePlayConfigSO", menuName = "Scriptable Objects/GamePlayConfigSO")]
 public class GamePlayConfigSO : ScriptableObject
 {
-    [Header("Level")]
-    public int level = 1;
-    public int seed = 12345;
+    [SerializeField] Vector2Int _seedRange = new Vector2Int(10000, 12000);
+    public int seed => Random.Range(_seedRange.x, _seedRange.y);
 
     [Header("Board")]
     public int totalPair = 72;
@@ -25,9 +24,7 @@ public class GamePlayConfigSO : ScriptableObject
     public int searchLimit = 300000;
 
 
-    [Header("Difficulty")]
-    [Range(1, 5)]
-    public int difficulty = 1;
+    [SerializeField] int _maxDifficulty = 5;
 
     [Header("Difficulty - Layout")]
     [Range(0.3f, 0.95f)]
@@ -45,4 +42,11 @@ public class GamePlayConfigSO : ScriptableObject
     [Header("Board Bounds")]
     [Tooltip("Kích thước hình chữ nhật giới hạn board theo World Unit.")]
     public Vector2 boardSize = new Vector2(12f, 8f);
+    public int GetDifficulty(int level)
+    {
+        int dif = level % _maxDifficulty;
+        if (dif == 0)
+            return _maxDifficulty;
+        return dif;
+    }
 }

@@ -14,8 +14,11 @@ namespace GamePlay
 
         public int maxCapacity => _slots.Length;
 
-        const float CardMoveTime = 0.3f;
-
+        const float CARD_MOVE_TIME = 0.3f;
+        const int PENDING_ORDER = 100;
+        const int MERGE_ORDER = 200;
+        const float MERGE_IN_DURATION = 0.2f;
+        const float MERGE_OUT_DURATION = 0.1f;
         private void OnEnable()
         {
             GamePlayEvent.LevelStart += OnLevelStart;
@@ -37,6 +40,8 @@ namespace GamePlay
                 return;
 
             card.ViewHint(false);
+            card.SetInteractable(false);
+            card.SetSortingOrder(PENDING_ORDER);
 
             BoardManager.instance.RemoveTile(card.data.id);
 
@@ -47,21 +52,17 @@ namespace GamePlay
                 {
                     Card matchedCard = _pendingCards[i];
 
-                    card.MoveTo(_slots[i].position, CardMoveTime, () =>
+                    card.MoveTo(GetEmptySlotPos(), CARD_MOVE_TIME, () =>
                     {
-                        BoardManager.instance.RemovePair(card.data.id, matchedCard.data.id);
+                        MergeCards(matchedCard, card);
                     });
                     _pendingCards.RemoveAt(i);
 
-                    SortCards();
                     return;
                 }
             }
 
             _pendingCards.Add(card);
-            card.SetSortingOrder(100);
-            card.SetInteractable(false);
-
             SortCards();
 
             if (_pendingCards.Count == maxCapacity)
@@ -92,12 +93,15 @@ namespace GamePlay
 
             SortCards();
         }
-
+        Vector2 GetEmptySlotPos()
+        {
+            return _slots[_pendingCards.Count].position;
+        }
         void SortCards()
         {
             for (int i = 0; i < _pendingCards.Count; i++)
             {
-                _pendingCards[i].MoveTo(_slots[i].position, CardMoveTime);
+                _pendingCards[i].MoveTo(_slots[i].position, CARD_MOVE_TIME);
             }
         }
 
@@ -116,6 +120,27 @@ namespace GamePlay
         public int EmptySlotCount()
         {
             return maxCapacity - _pendingCards.Count;
+        }
+        void MergeCards(Card cardL, Card cardR)
+        {
+            cardL.SetSortingOrder(MERGE_ORDER);
+            cardR.SetSortingOrder(MERGE_ORDER);
+            Vector3 midPoint = Vector3.Lerp(cardL.rightEgdePos, cardR.leftEdgePos, 0.5f);
+
+            Vector3 mergePointL = midPoint + cardL.GetRightEdgeOffset();
+            Vector3 mergePointR = midPoint + cardR.GetLeftEdgeOffset();
+
+            Sequence seqL = DOTween.Sequence();
+            seqL.Append(cardL.MoveTo(cardL.transform.position + Vector3.left, MERGE_OUT_DURATION))
+                .Append(cardL.MoveTo(mergePointL, MERGE_IN_DURATION));
+            Sequence seqR = DOTween.Sequence();
+            seqR.Append(cardR.MoveTo(cardR.transform.position + Vector3.right, MERGE_OUT_DURATION))
+                .Append(cardR.MoveTo(mergePointR, MERGE_IN_DURATION))
+                .OnComplete(() =>
+                {
+                    BoardManager.instance.RemovePair(cardL.data.id, cardR.data.id);
+                    SortCards();
+                });
         }
     }
 }

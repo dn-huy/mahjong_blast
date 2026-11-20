@@ -105,7 +105,12 @@ namespace GamePlay
 #if UNITY_EDITOR
             if (Input.GetMouseButtonDown(0))
             {
-                _tempCard = GetCard(Input.mousePosition);
+                Card card = GetCard(Input.mousePosition);
+                if (card != null)
+                    if (BoardManager.instance.IsCardFree(card))
+                        _tempCard = card;
+                    else
+                        BoardManager.instance.ShowWarningBlocked(card);
                 if (_tempCard != null)
                 {
                     _dragPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
@@ -124,7 +129,13 @@ namespace GamePlay
             {
                 if (Input.GetTouch(0).phase == TouchPhase.Began)
                 {
-                    _tempCard = GetCard(Input.GetTouch(0).position);
+                    Card card = GetCard(Input.GetTouch(0).position);
+                    if (card != null)
+                        if (BoardManager.instance.IsCardFree(card))
+                            _tempCard = card;
+                        else
+                            BoardManager.instance.ShowWarningBlocked(card);
+
                     if (_tempCard != null)
                     {
                         _dragPos = Camera.main.ScreenToWorldPoint(Input.GetTouch(0).position);
@@ -184,7 +195,7 @@ namespace GamePlay
             _tempCard = null;
             _draging = false;
         }
-        Card GetCard(Vector2 screenPosition)
+        Card GetCard(Vector2 screenPosition, bool checkFree = false)
         {
             Vector2 point = Camera.main.ScreenToWorldPoint(screenPosition);
             Collider2D[] colliders = Physics2D.OverlapPointAll(point, LayerHelper.GetMask(LayerHelper.CARD));
@@ -199,7 +210,8 @@ namespace GamePlay
                             target = card;
                     }
                 }
-                return target;
+                if (checkFree == false || BoardManager.instance.IsCardFree(target))
+                    return target;
             }
             return null;
         }
