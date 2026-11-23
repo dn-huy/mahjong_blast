@@ -14,5 +14,6 @@ namespace Base.Sound
         PairComplete,
         Win,
         Lose,
+        CollectReward,
     }
 }

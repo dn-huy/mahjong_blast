@@ -46,6 +46,22 @@ namespace GamePlay
                 originalFaces[i] = activeTiles[i].faceId;
 
             Random random = new Random(seed);
+
+            // Fast path: re-deal the faces by reverse construction. The result is
+            // solvable by design (faces already waiting in Pending included), so
+            // no solver search is needed.
+            if (SolvableFaceAssigner.TryShuffle(
+                    activeTiles,
+                    pendingFaces,
+                    pendingCapacity,
+                    difficulty,
+                    random))
+                return true;
+
+            // Fallback (unexpected face counts): bounded solver-based shuffle.
+            maxAttempts = Math.Min(maxAttempts, 5);
+            solverLimit = Math.Min(solverLimit, 20000);
+
             Solver solver = new Solver();
 
             for (int attempt = 0; attempt < maxAttempts; attempt++)

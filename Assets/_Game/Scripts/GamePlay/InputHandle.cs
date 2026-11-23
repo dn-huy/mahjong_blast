@@ -20,6 +20,8 @@ namespace GamePlay
         Vector2 _cardInitPos;
         Vector2 _dragPos;
         Vector2 _dragOffset;
+        List<object> _pauseList = new();
+        bool _pausing;
         #endregion
         private void Awake()
         {
@@ -35,6 +37,7 @@ namespace GamePlay
             GameEvent.PopupClose += OnPopupClose;
             GamePlayEvent.EnableDragCard += OnEnableDragCard;
             GamePlayEvent.EnableSelectPair += OnEnableSelectPair;
+            GamePlayEvent.PauseInput += OnPauseInput;
         }
         private void OnDisable()
         {
@@ -45,6 +48,7 @@ namespace GamePlay
             GameEvent.PopupClose -= OnPopupClose;
             GamePlayEvent.EnableDragCard -= OnEnableDragCard;
             GamePlayEvent.EnableSelectPair -= OnEnableSelectPair;
+            GamePlayEvent.PauseInput -= OnPauseInput;
         }
         #region Event
         void OnLevelStart()
@@ -77,10 +81,25 @@ namespace GamePlay
         {
             _selectPairEnable = enable;
         }
+        void OnPauseInput(bool pause, object sender)
+        {
+            if (pause)
+            {
+                if (_pauseList.Contains(sender) == false)
+                    _pauseList.Add(sender);
+                _pausing = true;
+                Stop();
+            }
+            else
+            {
+                _pauseList.Remove(sender);
+                _pausing = false;
+            }
+        }
         #endregion
         void Update()
         {
-            if (_gamePlaying == false || _isBlocked)
+            if (_gamePlaying == false || _isBlocked || _pausing)
                 return;
             if (_dragEnable == false && _selectPairEnable == false)
                 SingleTapAction();
@@ -214,6 +233,11 @@ namespace GamePlay
                     return target;
             }
             return null;
+        }
+        void Stop()
+        {
+            _tempCard = null;
+            _draging = false;
         }
     }
 }

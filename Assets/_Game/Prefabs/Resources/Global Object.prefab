@@ -99,6 +99,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _cardCollectionSO: {fileID: 11400000, guid: 2a19664b4a201564b8a53e56eb7a3add, type: 2}
   _gamePlayConfigSO: {fileID: 11400000, guid: 0fbae55982cf81b42a7d0b483416425e, type: 2}
+  _missionList:
+  - {fileID: 11400000, guid: 88fcb9de7a1c07e45943e2c00efe4f37, type: 2}
+  - {fileID: 11400000, guid: 38015fa7d0873ad47a8c31295fb3b1a0, type: 2}
+  - {fileID: 11400000, guid: f557684863431ae4b940a669c52d777a, type: 2}
+  - {fileID: 11400000, guid: 2169f5041cedbf640a6f8435b63f70a2, type: 2}
+  - {fileID: 11400000, guid: cab900a12addfc64b8cebc09b4577e99, type: 2}
 --- !u!1001 &1560201114207312644
 PrefabInstance:
   m_ObjectHideFlags: 0

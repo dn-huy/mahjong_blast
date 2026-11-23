@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d54950940301c35469b3fed2dcf9a623, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _dontDestroyOnload: 0
+  _dontDestroyOnload: 1
   _audioChanelDic:
     _keyData: 0000000001000000
     _valueData:

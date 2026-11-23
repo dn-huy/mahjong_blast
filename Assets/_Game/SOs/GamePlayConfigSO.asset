@@ -12,9 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c646a50d650cde34f8fc69c968842038, type: 3}
   m_Name: GamePlayConfigSO
   m_EditorClassIdentifier: 
-  level: 1
   _seedRange: {x: 10000, y: 12000}
-  totalPair: 35
   minLayers: 2
   maxLayers: 5
   tileWidth: 1.95
@@ -23,8 +21,17 @@ MonoBehaviour:
   layerOffsetY: 0.15
   maxAttempts: 30
   searchLimit: 50000
-  difficulty: 3
-  easyBaseRatio: 0.8
-  hardBaseRatio: 0.4
+  _maxDifficulty: 5
+  difficultySettings:
+  - totalPair: 30
+    baseRatio: 0.55
+  - totalPair: 35
+    baseRatio: 0.55
+  - totalPair: 40
+    baseRatio: 0.53
+  - totalPair: 45
+    baseRatio: 0.5
+  - totalPair: 50
+    baseRatio: 0.45
   solverDifficultyWeight: 0.8
   boardSize: {x: 15, y: 22}

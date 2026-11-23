@@ -21,3 +21,10 @@ namespace Base
         }
     }
 }
+
+public enum MissionRewardEnum
+{
+    Hint,
+    Suffle,
+    Undo,
+}

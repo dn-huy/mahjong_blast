@@ -29,6 +29,8 @@ namespace GamePlay
         const float ShakeOffset = 0.5f;
         const float ShakeDurationStep = 0.1f;
         Sequence _sequence;
+        [SerializeField] Transform _content;
+        List<CardCompleteEffect> _completeEffects;
         public void Initialize(Tile data, Sprite sprite, bool firstInit)
         {
             this.data = data;
@@ -39,9 +41,22 @@ namespace GamePlay
             if (firstInit)
                 _initPos = transform.position;
         }
+        public void AddSpecialEffect(CardCompleteEffect effectPrefab)
+        {
+            if (_completeEffects == null)
+                _completeEffects = new();
+            CardCompleteEffect effect = Instantiate(effectPrefab, _group.transform);
+            _completeEffects.Add(effect);
+        }
         public void ResetSortingOrder()
         {
             SetSortingOrder(data.layer);
+        }
+        public void Return2Board(Vector3 position, float duration)
+        {
+            MoveTo(position, duration);
+            DOScale(1, duration);
+            ResetSortingOrder();
         }
         public void SetSortingOrder(int sortingOrder)
         {
@@ -50,6 +65,9 @@ namespace GamePlay
         }
         public void Remove()
         {
+            if (_completeEffects != null)
+                foreach (CardCompleteEffect effect in _completeEffects)
+                    effect.Active();
             Destroy(gameObject);
         }
 
@@ -132,13 +150,10 @@ namespace GamePlay
             KillTween();
             return transform.DOMove(position, duration).SetEase(ease);
         }
-        public Tween MoveTo(Vector3 position, float duration, Ease ease, UnityAction onComplete)
+        public void DOScale(float scale, float duration)
         {
-            KillTween();
-            return transform.DOMove(position, duration).SetEase(ease).OnComplete(() =>
-            {
-                onComplete?.Invoke();
-            });
+            _content.DOKill();
+            _content.DOScale(scale, duration);
         }
         void KillTween()
         {

@@ -1,5 +1,6 @@
 
 using DG.Tweening;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -17,8 +18,16 @@ namespace GamePlay
         const float CARD_MOVE_TIME = 0.3f;
         const int PENDING_ORDER = 100;
         const int MERGE_ORDER = 200;
-        const float MERGE_IN_DURATION = 0.2f;
+        const float MERGE_IN_DURATION = 0.1f;
         const float MERGE_OUT_DURATION = 0.1f;
+        [SerializeField] Transform _anchorePos;
+        float _cardScale => transform.localScale.x;
+        int _autoCompleteCount;
+        bool _isAutoMatching;
+        private void Start()
+        {
+            transform.position = _anchorePos.position;
+        }
         private void OnEnable()
         {
             GamePlayEvent.LevelStart += OnLevelStart;
@@ -32,6 +41,7 @@ namespace GamePlay
         void OnLevelStart()
         {
             _pendingCards.Clear();
+            _autoCompleteCount = 0;
         }
 
         public void AddCard(Card card)
@@ -42,6 +52,7 @@ namespace GamePlay
             card.ViewHint(false);
             card.SetInteractable(false);
             card.SetSortingOrder(PENDING_ORDER);
+            card.DOScale(_cardScale, CARD_MOVE_TIME);
 
             BoardManager.instance.RemoveTile(card.data.id);
 
@@ -141,6 +152,36 @@ namespace GamePlay
                     BoardManager.instance.RemovePair(cardL.data.id, cardR.data.id);
                     SortCards();
                 });
+        }
+        public void AutoComplete(int pairCount)
+        {
+            _autoCompleteCount += pairCount;
+            if (_isAutoMatching == false)
+                StartCoroutine(IEAutoComplete());
+        }
+        IEnumerator IEAutoComplete()
+        {
+            WaitForSeconds wait = new WaitForSeconds(1);
+            _isAutoMatching = true;
+            GamePlayEvent.PauseInput?.Invoke(true, this);
+            while (_autoCompleteCount > 0)
+            {
+                yield return wait;
+                _autoCompleteCount--;
+                if (BoardManager.instance.GetHint(out HintResult hint))
+                {
+                    BoardManager.instance.SelectCardPair(hint.firstIndex, hint.secondIndex);
+                }
+                else
+                {
+                    _autoCompleteCount = 0;
+                    _isAutoMatching = false;
+                    GamePlayEvent.PauseInput?.Invoke(false, this);
+                    yield break;
+                }
+            }
+            _isAutoMatching = false;
+            GamePlayEvent.PauseInput?.Invoke(false, this);
         }
     }
 }

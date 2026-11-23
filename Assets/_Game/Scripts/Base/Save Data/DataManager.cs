@@ -13,11 +13,20 @@ namespace Base
         [SerializeField] GamePlayConfigSO _gamePlayConfigSO;
         public GamePlayConfigSO gamePlayConfigSO => _gamePlayConfigSO;
         public GameData gameData { get; private set; }
+        [SerializeField] MissionSO[] _missionList;
+        public MissionSO[] missionList => _missionList;
         private void Awake()
         {
             _settingData = new();
             _globalVar = new();
             gameData = new();
+        }
+        public MissionSO GetMission(int missionId)
+        {
+            foreach (MissionSO ms in _missionList)
+                if (ms.id == missionId)
+                    return ms;
+            return null;
         }
     }
 }

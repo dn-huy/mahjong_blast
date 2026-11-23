@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: SFX Storage
   m_EditorClassIdentifier: 
   _soundDictionary:
-    _keyData: 010000000200000003000000040000000500000006000000
+    _keyData: 01000000020000000300000004000000050000000600000007000000
     _valueData:
     - _clipInfoList:
       - _clip: {fileID: 8300000, guid: adb24518d159048ca9cb62d63113784f, type: 3}
-        _volume: 1
+        _volume: 0.5
       cantPause: 1
     - _clipInfoList:
       - _clip: {fileID: 8300000, guid: 0dfe9f9829141478689194368436b534, type: 3}
@@ -33,6 +33,10 @@ MonoBehaviour:
       cantPause: 0
     - _clipInfoList:
       - _clip: {fileID: 8300000, guid: ccdc1026f90774226b4c0759093380b3, type: 3}
+        _volume: 1
+      cantPause: 0
+    - _clipInfoList:
+      - _clip: {fileID: 8300000, guid: 0fe455473679d4d6a85db8a2f9330cbf, type: 3}
         _volume: 1
       cantPause: 0
     - _clipInfoList:

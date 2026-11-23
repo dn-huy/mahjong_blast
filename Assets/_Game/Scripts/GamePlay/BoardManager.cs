@@ -35,7 +35,8 @@ namespace GamePlay
 
         private bool _isAnimating;
         private Tween _effectTween;
-        [SerializeField] StimulationManager _stimulationManager;
+        [SerializeField] CardCompleteEffect[] _effectList;
+        [SerializeField] float _effectSpawnRate = 0.01f;
         private void Start()
         {
             _config = GlobalObject.instance.dataManager.gamePlayConfigSO;
@@ -187,6 +188,10 @@ namespace GamePlay
                 );
 
                 card.Initialize(tile, collection.GetCardInfo(tile.faceId).image, true);
+                if (UnityEngine.Random.Range(0, 1f) <= _effectSpawnRate)
+                {
+                    card.AddSpecialEffect(_effectList[UnityEngine.Random.Range(0, _effectList.Length)]);
+                }
 
                 _cards[tile.id] = card;
             }
@@ -236,6 +241,10 @@ namespace GamePlay
             SelectCard(card2);
             return true;
         }
+        public bool SelectCardPair(int id1, int id2)
+        {
+            return SelectCardPair(_cards[id1], _cards[id2]);
+        }
         public void ShowWarningBlocked(Card card)
         {
             List<Card> blockedList = GetBlockingCards(card, true);
@@ -274,7 +283,7 @@ namespace GamePlay
             if (_cards[id2] != null)
                 _cards[id2].Remove();
             SoundManager.instance.PlayAudioOnce(SFXEnum.PairComplete);
-            _stimulationManager.Show();
+            GamePlayEvent.CompleteCardPair?.Invoke(_config.pairPoint);
             CheckWin();
         }
 
@@ -288,10 +297,14 @@ namespace GamePlay
                 if (!value)
                     return;
             }
+            GameWin();
+        }
+        [Button]
+        void GameWin()
+        {
             GlobalObject.instance.dataManager.gameData.level++;
             GamePlayEvent.GameWin?.Invoke();
         }
-
         private void ResetLevel()
         {
             if (_center == null)
@@ -346,7 +359,10 @@ namespace GamePlay
                     card.ViewHint(false);
             }
         }
-
+        public bool GetHint(out HintResult hint)
+        {
+            return _hintController.GetHint(_levelData.tiles, _removed, out hint);
+        }
         [Button]
         public void ShuffleBoard()
         {
@@ -371,6 +387,8 @@ namespace GamePlay
             }
 
             PlayShuffleEffect();
+            GlobalObject.instance.dataManager.gameData.boosterSuffleCount--;
+            GamePlayEvent.ActiveBooster?.Invoke();
         }
 
         private void KillEffect()
@@ -524,8 +542,9 @@ namespace GamePlay
                 0
             );
 
-            card.MoveTo(position, 0.3f);
-            card.ResetSortingOrder();
+            card.Return2Board(position, 0.3f);
+            GlobalObject.instance.dataManager.gameData.boosterUndoCount--;
+            GamePlayEvent.ActiveBooster?.Invoke();
         }
 
         public void Undo()
@@ -603,6 +622,10 @@ namespace GamePlay
             }
             foreach (Card card in _blockedCache)
                 card.ViewBlocked(true);
+        }
+        public void AutoComplete(int pairCount)
+        {
+            _pendingController.AutoComplete(pairCount);
         }
     }
 }

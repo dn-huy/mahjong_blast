@@ -59,6 +59,8 @@ namespace GamePlay
                 currentHint.firstIndex,
                 currentHint.secondIndex
             );
+            GlobalObject.instance.dataManager.gameData.boosterHintCount--;
+            GamePlayEvent.ActiveBooster?.Invoke();
         }
 
         public void ClearHint()
@@ -71,7 +73,15 @@ namespace GamePlay
 
             OnHintCleared?.Invoke();
         }
-
+        public bool GetHint(List<Tile> tiles, bool[] removed, out HintResult hint)
+        {
+            return HintSystem.TryGetHint(
+                tiles,
+                removed,
+                geometry,
+                workspace,
+                out hint);
+        }
         public HintResult GetCurrentHint()
         {
             return currentHint;
