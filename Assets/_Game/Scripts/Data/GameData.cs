@@ -50,6 +50,45 @@ public class GameData : Base.CustomSaveData
         get => LoadValue("last_date", new DateTime());
         set => SaveValue("last_date", value);
     }
+    // ---- Level progress (resume an unfinished level) ----
+    public void SaveLevelProgress(LevelProgressData progress)
+    {
+        if (progress == null)
+        {
+            ClearLevelProgress();
+            return;
+        }
+
+        SaveValue("level_progress", JsonUtility.ToJson(progress));
+    }
+
+    public bool TryLoadLevelProgress(out LevelProgressData progress)
+    {
+        progress = null;
+
+        string json = LoadValue("level_progress", "");
+
+        if (string.IsNullOrEmpty(json))
+            return false;
+
+        try
+        {
+            progress = JsonUtility.FromJson<LevelProgressData>(json);
+        }
+        catch (Exception)
+        {
+            progress = null;
+        }
+
+        return progress != null;
+    }
+
+    public void ClearLevelProgress()
+    {
+        if (ES3.KeyExists("level_progress", FilePath))
+            ES3.DeleteKey("level_progress", FilePath);
+    }
+
     public GameData()
     {
         _missions = LoadValue("mission_dict", new Dictionary<int, int>());

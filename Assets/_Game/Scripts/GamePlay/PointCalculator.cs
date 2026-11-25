@@ -13,16 +13,23 @@ namespace GamePlay
         {
             GamePlayEvent.CompleteCardPair += OnCompleteCardPair;
             GamePlayEvent.LevelStart += OnLevelStart;
+            GamePlayEvent.RestoreScore += OnRestoreScore;
         }
         private void OnDisable()
         {
             GamePlayEvent.CompleteCardPair -= OnCompleteCardPair;
             GamePlayEvent.LevelStart -= OnLevelStart;
+            GamePlayEvent.RestoreScore -= OnRestoreScore;
         }
         #region Event
         void OnCompleteCardPair(int point)
         {
             _point += point;
+            UpdatePoint(true);
+        }
+        void OnRestoreScore(int score)
+        {
+            _point = score;
             UpdatePoint(true);
         }
         void OnLevelStart()

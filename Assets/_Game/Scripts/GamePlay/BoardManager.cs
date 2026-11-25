@@ -34,13 +34,15 @@ namespace GamePlay
         [SerializeField] private float _slideLayerDelay = 0.06f;
 
         private bool _isAnimating;
+        private int _score;
+        private int[] _effectIndex;
+        private bool _levelEnded;
         private Tween _effectTween;
         [SerializeField] CardCompleteEffect[] _effectList;
         [SerializeField] float _effectSpawnRate = 0.01f;
         private void Start()
         {
             _config = GlobalObject.instance.dataManager.gamePlayConfigSO;
-            GenerateLevel();
         }
 
         private void OnEnable()
@@ -48,6 +50,7 @@ namespace GamePlay
             GamePlayEvent.GameLose += OnGameLose;
             GamePlayEvent.GameWin += OnGameWin;
             GamePlayEvent.HighlightActiveCard += OnHighlightActiveCard;
+            GamePlayEvent.ActiveGamePlay += OnActiveGamePlay;
 
             if (_hintController != null)
                 _hintController.HintFound += OnHintFound;
@@ -58,6 +61,7 @@ namespace GamePlay
             GamePlayEvent.GameLose -= OnGameLose;
             GamePlayEvent.GameWin -= OnGameWin;
             GamePlayEvent.HighlightActiveCard -= OnHighlightActiveCard;
+            GamePlayEvent.ActiveGamePlay -= OnActiveGamePlay;
 
             if (_hintController != null)
                 _hintController.HintFound -= OnHintFound;
@@ -67,6 +71,8 @@ namespace GamePlay
 
         private void OnGameLose()
         {
+            _levelEnded = true;
+            ClearProgress();
             UIManager.instance.Show<PanelLose>();
         }
 
@@ -96,6 +102,11 @@ namespace GamePlay
         {
             ShowBlockedCards(enable);
         }
+        void OnActiveGamePlay()
+        {
+            if (!TryRestoreLevel())
+                GenerateLevel();
+        }
         #endregion
 
         [Button]
@@ -103,6 +114,8 @@ namespace GamePlay
         {
             KillEffect();
             _blockedCache.Clear();
+            _levelEnded = false;
+            _score = 0;
             if (_config == null)
                 _config = GlobalObject.instance.dataManager.gamePlayConfigSO;
 
@@ -151,15 +164,17 @@ namespace GamePlay
 
             _removed = new bool[_levelData.tiles.Count];
             _cards = new Card[_levelData.tiles.Count];
+            _effectIndex = new int[_levelData.tiles.Count];
             _geometry = Geometry.CreateIndex(_levelData.tiles);
 
             SpawnBoard();
             PlaySpawnEffect();
             GamePlayEvent.LevelStart?.Invoke();
             ShowBlockedCards(GlobalObject.instance.dataManager.settingData.highlightActiveCard);
+            SaveProgress();
         }
 
-        private void SpawnBoard()
+        private void SpawnBoard(LevelProgressData restore = null)
         {
             CardCollectionSO collection =
                 GlobalObject.instance.dataManager.cardCollectionSO;
@@ -172,6 +187,10 @@ namespace GamePlay
 
             foreach (Tile tile in _levelData.tiles)
             {
+                // Resuming: pairs that were already matched have no card anymore.
+                if (restore != null && restore.tiles[tile.id].state == SavedTile.Matched)
+                    continue;
+
                 Vector2 localPosition = GetTileLocalPosition(tile);
 
                 Vector3 position = new Vector3(
@@ -188,10 +207,19 @@ namespace GamePlay
                 );
 
                 card.Initialize(tile, collection.GetCardInfo(tile.faceId).image, true);
-                if (UnityEngine.Random.Range(0, 1f) <= _effectSpawnRate)
-                {
-                    card.AddSpecialEffect(_effectList[UnityEngine.Random.Range(0, _effectList.Length)]);
-                }
+                int effectIndex;
+
+                if (restore != null)
+                    effectIndex = _effectIndex[tile.id];
+                else if (_effectList.Length > 0 && UnityEngine.Random.Range(0, 1f) <= _effectSpawnRate)
+                    effectIndex = UnityEngine.Random.Range(0, _effectList.Length);
+                else
+                    effectIndex = -1;
+
+                _effectIndex[tile.id] = effectIndex;
+
+                if (effectIndex >= 0 && effectIndex < _effectList.Length)
+                    card.AddSpecialEffect(_effectList[effectIndex]);
 
                 _cards[tile.id] = card;
             }
@@ -231,6 +259,7 @@ namespace GamePlay
             HapticManager.PlayHaptic();
             _pendingController.AddCard(card);
             CheckBlockedCache();
+            SaveProgress();
         }
         public bool SelectCardPair(Card card1, Card card2)
         {
@@ -282,6 +311,7 @@ namespace GamePlay
 
             if (_cards[id2] != null)
                 _cards[id2].Remove();
+            _score += _config.pairPoint;
             SoundManager.instance.PlayAudioOnce(SFXEnum.PairComplete);
             GamePlayEvent.CompleteCardPair?.Invoke(_config.pairPoint);
             CheckWin();
@@ -295,13 +325,18 @@ namespace GamePlay
             foreach (bool value in _removed)
             {
                 if (!value)
+                {
+                    SaveProgress();
                     return;
+                }
             }
             GameWin();
         }
         [Button]
         void GameWin()
         {
+            _levelEnded = true;
+            ClearProgress();
             GlobalObject.instance.dataManager.gameData.level++;
             GamePlayEvent.GameWin?.Invoke();
         }
@@ -388,6 +423,7 @@ namespace GamePlay
 
             PlayShuffleEffect();
             GlobalObject.instance.dataManager.gameData.boosterSuffleCount--;
+            SaveProgress();
             GamePlayEvent.ActiveBooster?.Invoke();
         }
 
@@ -545,6 +581,7 @@ namespace GamePlay
             card.Return2Board(position, 0.3f);
             GlobalObject.instance.dataManager.gameData.boosterUndoCount--;
             GamePlayEvent.ActiveBooster?.Invoke();
+            SaveProgress();
         }
 
         public void Undo()
@@ -623,9 +660,132 @@ namespace GamePlay
             foreach (Card card in _blockedCache)
                 card.ViewBlocked(true);
         }
+        #region Progress (resume an unfinished level)
+
+        // Resumes the level saved by SaveProgress. Returns false when there is no
+        // valid save, so the caller generates a new level instead.
+        private bool TryRestoreLevel()
+        {
+            if (_config == null || _center == null || _pendingController == null)
+                return false;
+
+            GameData data = GlobalObject.instance.dataManager.gameData;
+
+            if (!data.TryLoadLevelProgress(out LevelProgressData saved))
+                return false;
+
+            if (!saved.IsValid(data.level, _pendingController.maxCapacity))
+            {
+                Debug.LogWarning("Saved level progress is invalid and was discarded.");
+                data.ClearLevelProgress();
+                return false;
+            }
+
+            KillEffect();
+            _blockedCache.Clear();
+            _levelEnded = false;
+
+            _levelData = new LevelData
+            {
+                tiles = saved.ToTiles(),
+                solution = new List<int>()
+            };
+
+            ResetLevel();
+
+            int count = _levelData.tiles.Count;
+            _removed = new bool[count];
+            _cards = new Card[count];
+            _effectIndex = new int[count];
+            _geometry = Geometry.CreateIndex(_levelData.tiles);
+
+            for (int i = 0; i < count; i++)
+            {
+                SavedTile tile = saved.tiles[i];
+
+                _removed[i] = tile.state != SavedTile.OnBoard;
+                _effectIndex[i] = tile.effect >= 0 && tile.effect < _effectList.Length
+                    ? tile.effect
+                    : -1;
+            }
+
+            SpawnBoard(saved);
+            PlaySpawnEffect();
+
+            // LevelStart resets Pending and the score, so they are restored after it.
+            GamePlayEvent.LevelStart?.Invoke();
+
+            List<Card> pendingCards = new List<Card>(saved.pending.Count);
+
+            foreach (int id in saved.pending)
+                pendingCards.Add(_cards[id]);
+
+            _pendingController.RestoreCards(pendingCards);
+
+            _score = saved.score;
+            GamePlayEvent.RestoreScore?.Invoke(_score);
+
+            ShowBlockedCards(GlobalObject.instance.dataManager.settingData.highlightActiveCard);
+            return true;
+        }
+
+        private void SaveProgress()
+        {
+            if (_levelEnded || _levelData == null || _removed == null || _pendingController == null)
+                return;
+
+            if (GlobalObject.instance == null)
+                return;
+
+            // Pairs still merging already count: they are matched and will score.
+
+            LevelProgressData progress = new LevelProgressData(
+                GlobalObject.instance.dataManager.gameData.level,
+                _score,
+                _levelData.tiles,
+                _removed,
+                _pendingController.GetPendingCardIds(),
+                _effectIndex
+            );
+
+            GlobalObject.instance.dataManager.gameData.SaveLevelProgress(progress);
+        }
+
+        private void ClearProgress()
+        {
+            if (GlobalObject.instance == null)
+                return;
+
+            GlobalObject.instance.dataManager.gameData.ClearLevelProgress();
+        }
+
+        private void OnApplicationPause(bool pause)
+        {
+            if (pause)
+                SaveProgress();
+        }
+
+        private void OnApplicationQuit()
+        {
+            SaveProgress();
+        }
+
+        #endregion
+
         public void AutoComplete(int pairCount)
         {
+            Debug.LogError("auto complete " + pairCount);
             _pendingController.AutoComplete(pairCount);
+        }
+        public List<Card> FindCardByFaceId(int faceId)
+        {
+            List<Card> list = new();
+            for (int i = 0; i < _cards.Length; i++)
+            {
+                if (_cards[i] != null && _cards[i].data.faceId == faceId && _removed[i] == false)
+                    list.Add(_cards[i]);
+            }
+            return list;
         }
     }
 }

@@ -128,6 +128,39 @@ namespace GamePlay
 
             return result;
         }
+        // Tile ids of the cards waiting in Pending, in slot order.
+        public List<int> GetPendingCardIds()
+        {
+            List<int> result = new();
+
+            foreach (Card card in _pendingCards)
+            {
+                if (card != null)
+                    result.Add(card.data.id);
+            }
+
+            return result;
+        }
+
+        // Puts cards back into the Pending slots (resuming a saved level).
+        public void RestoreCards(List<Card> cards)
+        {
+            _pendingCards.Clear();
+
+            foreach (Card card in cards)
+            {
+                if (card == null || _pendingCards.Count >= maxCapacity)
+                    continue;
+
+                card.transform.DOKill();
+                card.ViewHint(false);
+                card.SetInteractable(false);
+                card.SetSortingOrder(PENDING_ORDER);
+                card.transform.localScale = Vector3.one * _cardScale;
+                card.transform.position = _slots[_pendingCards.Count].position;
+                _pendingCards.Add(card);
+            }
+        }
         public int EmptySlotCount()
         {
             return maxCapacity - _pendingCards.Count;
@@ -166,8 +199,31 @@ namespace GamePlay
             GamePlayEvent.PauseInput?.Invoke(true, this);
             while (_autoCompleteCount > 0)
             {
-                yield return wait;
                 _autoCompleteCount--;
+                yield return wait;
+                //check pending first
+                if (_pendingCards.Count > 0)
+                {
+                    bool matched = false;
+                    for (int i = _pendingCards.Count - 1; i >= 0; i--)
+                    {
+                        if (matched)
+                            break;
+                        List<Card> list = BoardManager.instance.FindCardByFaceId(_pendingCards[i].data.faceId);
+                        foreach (Card card in list)
+                        {
+                            if (BoardManager.instance.IsCardFree(card))
+                            {
+                                BoardManager.instance.SelectCard(card);
+                                matched = true;
+                                break;
+                            }
+                        }
+                    }
+                    if (matched)
+                        continue;
+                }
+                //find pair on board
                 if (BoardManager.instance.GetHint(out HintResult hint))
                 {
                     BoardManager.instance.SelectCardPair(hint.firstIndex, hint.secondIndex);
@@ -175,9 +231,6 @@ namespace GamePlay
                 else
                 {
                     _autoCompleteCount = 0;
-                    _isAutoMatching = false;
-                    GamePlayEvent.PauseInput?.Invoke(false, this);
-                    yield break;
                 }
             }
             _isAutoMatching = false;

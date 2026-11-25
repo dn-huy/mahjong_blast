@@ -72,7 +72,6 @@ namespace GamePlay
 
                 return new LevelData
                 {
-                    seed = seed,
                     tiles = tiles,
                     solution = solution
                 };

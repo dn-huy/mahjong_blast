@@ -6,8 +6,6 @@ namespace GamePlay
     [Serializable]
     public class LevelData
     {
-        public int seed;
-
         public List<Tile> tiles = new List<Tile>();
 
         // Mỗi hai ID liên tiếp là một cặp được giải

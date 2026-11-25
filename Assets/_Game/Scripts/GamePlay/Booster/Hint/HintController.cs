@@ -75,6 +75,12 @@ namespace GamePlay
         }
         public bool GetHint(List<Tile> tiles, bool[] removed, out HintResult hint)
         {
+            if (indexedTiles != tiles || geometry == null)
+            {
+                indexedTiles = tiles;
+                geometry = Geometry.CreateIndex(tiles);
+            }
+
             return HintSystem.TryGetHint(
                 tiles,
                 removed,

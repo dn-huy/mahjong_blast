@@ -32,7 +32,6 @@ public class HomeManager : MonoBehaviour
             missionList.Remove(ms);
             missionDict.Add(ms.id, 0);
             ms.ResetProgress();
-            Debug.LogError("active mission " + ms.id);
         }
         GlobalObject.instance.dataManager.gameData.missions = missionDict;
         GlobalObject.instance.dataManager.gameData.completeMissionList = new();

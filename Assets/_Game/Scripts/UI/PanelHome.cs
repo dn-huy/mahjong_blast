@@ -24,7 +24,7 @@ public class PanelHome : UIPanelBase
             AsyncOperation asyncOp = GlobalObject.instance.loadSceneManager.LoadSceneAsync(SceneEnum.GamePlay, true);
             GlobalObject.instance.loadingScreen.ShowLoading(2, false, () =>
             {
-                //asyncOp.allowSceneActivation = true;
+                GamePlay.GamePlayEvent.ActiveGamePlay?.Invoke();
             });
         });
     }
