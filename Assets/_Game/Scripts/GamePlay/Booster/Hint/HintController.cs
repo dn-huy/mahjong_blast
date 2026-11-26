@@ -17,7 +17,6 @@ namespace GamePlay
 
         public bool HasHint { get; private set; }
 
-        public event Action<int, int> HintFound;
         public event Action OnNoHint;
         public event Action OnHintCleared;
 
@@ -55,7 +54,7 @@ namespace GamePlay
 
             HasHint = true;
 
-            HintFound?.Invoke(
+            GamePlayEvent.HintFound?.Invoke(
                 currentHint.firstIndex,
                 currentHint.secondIndex
             );

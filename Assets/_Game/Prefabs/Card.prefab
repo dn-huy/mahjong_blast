@@ -586,6 +586,9 @@ MonoBehaviour:
   _rightEdge: {fileID: 3555033073817071038}
   _leftEdge: {fileID: 37638075739000717}
   _content: {fileID: 6778383724706266188}
+  _blockR: {fileID: 0}
+  _blockL: {fileID: 0}
+  _blockEffectPrefab: {fileID: 3670649380232094186, guid: 0c09150d3f9e2c4428bfcc92cb695f48, type: 3}
 --- !u!1 &5990055288783361522
 GameObject:
   m_ObjectHideFlags: 0

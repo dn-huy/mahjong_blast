@@ -35,6 +35,7 @@ MonoBehaviour:
     - Animancer.FSM
     - Assembly-CSharp
     - Assembly-CSharp-firstpass
+    - Coffee.UIParticle
     - Lofelt.NiceVibrations
     - Lofelt.NiceVibrations.Demo
     showAdvancedSettings: 0

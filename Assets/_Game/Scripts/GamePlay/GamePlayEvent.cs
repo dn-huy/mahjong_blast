@@ -16,5 +16,6 @@ namespace GamePlay
         public static UnityAction<bool, object> PauseInput;
         public static UnityAction ActiveBooster;
         public static UnityAction ActiveGamePlay;
+        public static UnityAction<int, int> HintFound;
     }
 }

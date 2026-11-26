@@ -1674,6 +1674,66 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 8912056095899509674, guid: 176f32342c1a17a4d886c695ceeafb3e, type: 3}
   m_PrefabInstance: {fileID: 6134514366544230949}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1005530018
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1005530021}
+  - component: {fileID: 1005530020}
+  - component: {fileID: 1005530019}
+  m_Layer: 0
+  m_Name: Game Play Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1005530019
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1005530018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1d8ec3d92a61ee4e9eeb59c1be46f08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _maxPoolSize: 10
+--- !u!114 &1005530020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1005530018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fb4ee3afb663bd44ba06408ece58007, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _dontDestroyOnload: 0
+  _pool: {fileID: 1005530019}
+--- !u!4 &1005530021
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1005530018}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1018743158
 GameObject:
   m_ObjectHideFlags: 0
@@ -3649,11 +3709,13 @@ MonoBehaviour:
   _dontDestroyOnload: 0
   _cardPrefab: {fileID: -7885010475825856998, guid: ea9aab47620edb84483e1d8964e8d18f, type: 3}
   _center: {fileID: 933960080}
+  _fixedLevel: {fileID: 11400000, guid: 6ef8a7dc3fa8b814cbf0287434422a1a, type: 2}
   _pendingController: {fileID: 958640405}
   _hintController: {fileID: 610414688}
   _slideDuration: 0.45
   _slideOutDuration: 0.25
   _slideLayerDelay: 0.06
+  _forceTutorial: 0
   _effectList:
   - {fileID: 8368561981080387935, guid: c5fc44f0b91f25144ba4087c83790455, type: 3}
   _effectSpawnRate: 0.01
@@ -5227,3 +5289,4 @@ SceneRoots:
   - {fileID: 1444926956}
   - {fileID: 347508012}
   - {fileID: 463581248}
+  - {fileID: 1005530021}

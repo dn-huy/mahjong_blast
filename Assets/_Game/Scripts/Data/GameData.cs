@@ -50,6 +50,7 @@ public class GameData : Base.CustomSaveData
         get => LoadValue("last_date", new DateTime());
         set => SaveValue("last_date", value);
     }
+
     // ---- Level progress (resume an unfinished level) ----
     public void SaveLevelProgress(LevelProgressData progress)
     {

@@ -22,6 +22,9 @@ namespace GamePlay
 
         private GamePlayConfigSO _config;
 
+        [Header("Tutorial / Fixed Level")]
+        [SerializeField] private FixedLevelSO _fixedLevel;
+
         [SerializeField] private PendingCardController _pendingController;
         [SerializeField] private HintController _hintController;
         private Geometry.GeometryIndex _geometry;
@@ -37,6 +40,7 @@ namespace GamePlay
         private int _score;
         private int[] _effectIndex;
         private bool _levelEnded;
+        [SerializeField] private bool _forceTutorial;
         private Tween _effectTween;
         [SerializeField] CardCompleteEffect[] _effectList;
         [SerializeField] float _effectSpawnRate = 0.01f;
@@ -51,9 +55,7 @@ namespace GamePlay
             GamePlayEvent.GameWin += OnGameWin;
             GamePlayEvent.HighlightActiveCard += OnHighlightActiveCard;
             GamePlayEvent.ActiveGamePlay += OnActiveGamePlay;
-
-            if (_hintController != null)
-                _hintController.HintFound += OnHintFound;
+            GamePlayEvent.HintFound += OnHintFound;
         }
 
         private void OnDisable()
@@ -62,9 +64,7 @@ namespace GamePlay
             GamePlayEvent.GameWin -= OnGameWin;
             GamePlayEvent.HighlightActiveCard -= OnHighlightActiveCard;
             GamePlayEvent.ActiveGamePlay -= OnActiveGamePlay;
-
-            if (_hintController != null)
-                _hintController.HintFound -= OnHintFound;
+            GamePlayEvent.HintFound -= OnHintFound;
         }
 
         #region Events
@@ -108,7 +108,10 @@ namespace GamePlay
                 GenerateLevel();
         }
         #endregion
-
+        bool IsLevelTutorial()
+        {
+            return GlobalObject.instance.dataManager.gameData.level == 1;
+        }
         [Button]
         public void GenerateLevel()
         {
@@ -131,8 +134,17 @@ namespace GamePlay
                 return;
             }
 
-            LevelGenerator generator = new LevelGenerator();
-            _levelData = generator.Generate(_config, _center.position, _pendingController.maxCapacity);
+            int fixedPendingStartId = -1;
+
+            if (IsLevelTutorial())
+            {
+                _levelData = _fixedLevel.BuildLevelData(out fixedPendingStartId);
+            }
+            else
+            {
+                LevelGenerator generator = new LevelGenerator();
+                _levelData = generator.Generate(_config, _center.position, _pendingController.maxCapacity);
+            }
 
             if (_levelData == null ||
                 _levelData.tiles == null ||
@@ -142,15 +154,18 @@ namespace GamePlay
                 return;
             }
 
-            // Validation is diagnostic only. A failed validation does
-            // not prevent the generated board from being spawned.
-            bool isValid = Validator.Validate(_levelData, _pendingController.maxCapacity);
-
-            if (!isValid)
+            if (IsLevelTutorial() == false)
             {
-                Debug.LogWarning(
-                    "Level validation failed. Spawning board anyway."
-                );
+                // Validation is diagnostic only. A failed validation does
+                // not prevent the generated board from being spawned.
+                bool isValid = Validator.Validate(_levelData, _pendingController.maxCapacity);
+
+                if (!isValid)
+                {
+                    Debug.LogWarning(
+                        "Level validation failed. Spawning board anyway."
+                    );
+                }
             }
 
             if (_levelData.tiles.Exists(tile => tile == null || tile.faceId < 0))
@@ -167,11 +182,94 @@ namespace GamePlay
             _effectIndex = new int[_levelData.tiles.Count];
             _geometry = Geometry.CreateIndex(_levelData.tiles);
 
-            SpawnBoard();
+            if (IsLevelTutorial())
+            {
+                SpawnFixedLevel(fixedPendingStartId);
+            }
+            else
+            {
+                SpawnBoard();
+            }
+
             PlaySpawnEffect();
             GamePlayEvent.LevelStart?.Invoke();
+
+            if (IsLevelTutorial())
+                ApplyFixedPending(fixedPendingStartId);
+
             ShowBlockedCards(GlobalObject.instance.dataManager.settingData.highlightActiveCard);
             SaveProgress();
+        }
+
+        // Spawns only the board tiles of a fixed level (ids below
+        // pendingStartId). Pending tiles have no on-board position and must
+        // not be instantiated as board cards.
+        private void SpawnFixedLevel(int pendingStartId)
+        {
+            CardCollectionSO collection =
+                GlobalObject.instance.dataManager.cardCollectionSO;
+
+            Vector2 center = _center != null
+                ? (Vector2)_center.position
+                : Vector2.zero;
+
+            Vector2 offset = CalculateBoardCenterOffset(_levelData);
+
+            foreach (Tile tile in _levelData.tiles)
+            {
+                if (tile.id >= pendingStartId)
+                    continue;
+
+                Vector2 localPosition = GetTileLocalPosition(tile);
+
+                Vector3 position = new Vector3(
+                    center.x + localPosition.x - offset.x,
+                    center.y + localPosition.y - offset.y,
+                    0
+                );
+
+                Card card = Instantiate(
+                    _cardPrefab,
+                    position,
+                    Quaternion.identity,
+                    _center
+                );
+
+                card.Initialize(tile, collection.GetCardInfo(tile.faceId).image, true);
+                _effectIndex[tile.id] = -1;
+                _cards[tile.id] = card;
+            }
+        }
+
+        // Spawns the pending-preset cards off-board and drops them straight
+        // into the Pending slots (no on-board card, so RemoveTile first).
+        private void ApplyFixedPending(int pendingStartId)
+        {
+            CardCollectionSO collection =
+                GlobalObject.instance.dataManager.cardCollectionSO;
+
+            List<Card> pendingCards = new List<Card>();
+
+            for (int id = pendingStartId; id < _levelData.tiles.Count; id++)
+            {
+                Tile tile = _levelData.tiles[id];
+
+                RemoveTile(id);
+
+                Card card = Instantiate(
+                    _cardPrefab,
+                    _pendingController.transform.position,
+                    Quaternion.identity,
+                    _center
+                );
+
+                card.Initialize(tile, collection.GetCardInfo(tile.faceId).image, true);
+                _effectIndex[id] = -1;
+                _cards[id] = card;
+                pendingCards.Add(card);
+            }
+
+            _pendingController.RestoreCards(pendingCards);
         }
 
         private void SpawnBoard(LevelProgressData restore = null)
@@ -276,10 +374,7 @@ namespace GamePlay
         }
         public void ShowWarningBlocked(Card card)
         {
-            List<Card> blockedList = GetBlockingCards(card, true);
-            foreach (Card block in blockedList)
-                block.Shake();
-            card.Shake();
+            card.ShowBlocked(GetBlockingCards(card, true));
         }
         public void RemoveTile(int index)
         {
@@ -786,6 +881,20 @@ namespace GamePlay
                     list.Add(_cards[i]);
             }
             return list;
+        }
+        public List<Card> GetActiveCards()
+        {
+            List<Card> activeCards = new();
+            for (int i = 0; i < _cards.Length; i++)
+            {
+                if (_removed[i] == false)
+                    activeCards.Add(_cards[i]);
+            }
+            return activeCards;
+        }
+        public Card GetCard(int cardId)
+        {
+            return _cards[cardId];
         }
     }
 }

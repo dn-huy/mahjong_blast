@@ -26,11 +26,12 @@ namespace GamePlay
         public Vector3 leftEdgePos => _leftEdge.position;
 
         Vector3 _initPos;
-        const float ShakeOffset = 0.5f;
+        const float ShakeOffset = 0.2f;
         const float ShakeDurationStep = 0.1f;
         Sequence _sequence;
         [SerializeField] Transform _content;
         List<CardCompleteEffect> _completeEffects;
+        [SerializeField] BlockEffect _blockEffectPrefab;
         public void Initialize(Tile data, Sprite sprite, bool firstInit)
         {
             this.data = data;
@@ -183,6 +184,37 @@ namespace GamePlay
         public Vector3 GetLeftEdgeOffset()
         {
             return transform.position - leftEdgePos;
+        }
+        public void ShowBlocked(List<Card> blockedList)
+        {
+            bool blockTop = false;
+            Shake();
+            foreach (Card card in blockedList)
+            {
+                if (card.data.layer > data.layer)
+                {
+                    blockTop = true;
+                    card.Shake();
+                }
+            }
+            if (blockTop)
+                return;
+            foreach (Card card in blockedList)
+            {
+                if (card.data.layer == data.layer)
+                {
+                    BlockEffect effect = GamePlayManager.instance.pool.Spawn<BlockEffect>(_blockEffectPrefab);
+                    if (card.data.x < data.x)
+                    {
+                        effect.Show(_leftEdge.position);
+                    }
+                    else
+                    {
+                        effect.Show(_rightEdge.position);
+                    }
+                    card.Shake();
+                }
+            }
         }
     }
 }

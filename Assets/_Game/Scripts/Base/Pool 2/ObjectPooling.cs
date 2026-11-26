@@ -21,6 +21,7 @@ namespace Base.Pool2
                 _poolDictionary.Add(keyPool, newPool);
             }
             PoolComponent obj = _poolDictionary[keyPool].SpawnObject();
+            obj.SetParent(this);
             return obj;
         }
         public T Spawn<T>(PoolComponent refPrefab) where T : PoolComponent
