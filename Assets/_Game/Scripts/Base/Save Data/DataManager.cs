@@ -17,6 +17,8 @@ namespace Base
         public MissionSO[] missionList => _missionList;
         [SerializeField] ScoreConfigSO _scoreConfigSO;
         public ScoreConfigSO scoreConfigSO => _scoreConfigSO;
+        [SerializeField] LevelRewardSO _levelRewardSO;
+        public LevelRewardSO levelRewardSO => _levelRewardSO;
         private void Awake()
         {
             _settingData = new();

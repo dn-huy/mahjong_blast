@@ -7,7 +7,7 @@ public class ChestInfo : MonoBehaviour
     [SerializeField] RectTransform _container;
     [SerializeField] float _itemWitdh;
     [SerializeField] float _padding = 50f;
-    public void Show(Vector3 position, MissionReward[] rewards)
+    public void Show(Vector3 position, RewardItem[] rewards)
     {
         gameObject.SetActive(true);
         transform.position = position;
@@ -16,7 +16,7 @@ public class ChestInfo : MonoBehaviour
         {
             if (i < rewards.Length)
             {
-                _items[i].Show(rewards[i].icon, rewards[i].quantity);
+                _items[i].Show(rewards[i].item.icon, rewards[i].quantity);
                 count++;
             }
             else

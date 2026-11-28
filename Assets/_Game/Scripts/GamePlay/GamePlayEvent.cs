@@ -7,6 +7,7 @@ namespace GamePlay
     {
         public static UnityAction GameLose;
         public static UnityAction GameWin;
+        public static UnityAction GameRevive;
         public static UnityAction LevelStart;
         public static UnityAction<bool> HighlightActiveCard;
         public static UnityAction<bool> EnableSelectPair;

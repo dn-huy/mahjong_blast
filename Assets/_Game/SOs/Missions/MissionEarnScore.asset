@@ -14,11 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _id: 3
   _rewards:
-  - _icon: {fileID: 21300000, guid: 19c8c403f85f3cd4f866753c33e319af, type: 3}
-    _reward: 0
+  - _item: {fileID: 11400000, guid: bb3126e127a99bd42960308eeeed57e3, type: 2}
     _quantity: 2
-  - _icon: {fileID: 21300000, guid: a7b8342e309879d4c837e485d0695729, type: 3}
-    _reward: 2
+  - _item: {fileID: 11400000, guid: 86be21eb2b82f90429de815108ed4163, type: 2}
     _quantity: 2
   _target: 50000
   _description: Earn 50000 point

@@ -12,6 +12,7 @@ namespace GamePlay
         [SerializeField] TextMeshProUGUI _multiplyTmp;
         [SerializeField] TextMeshProUGUI _pairCountTmp;
         int _score;
+        public int score => _score;
         int _tempPoint;
         int _pairCount;
         ScoreConfigSO _config;

@@ -10,6 +10,8 @@ namespace GamePlay
         [SerializeField] Button _btSetting;
         [SerializeField] Button _btHome;
         [SerializeField] GameObject _waitScreen;
+        [SerializeField] ScoreCalculator _scoreCalculator;
+        public ScoreCalculator scoreCalculator => _scoreCalculator;
         private void Start()
         {
             _btSetting.onClick.AddListener(OnClickSetting);
@@ -30,10 +32,6 @@ namespace GamePlay
                 GlobalObject.instance.loadingScreen.ShowLoading(2, false);
                 GlobalObject.instance.loadSceneManager.LoadSceneAsync(SceneEnum.Home);
             });
-        }
-        public void SetWaitScreen(bool active)
-        {
-            _waitScreen.SetActive(active);
         }
     }
 }

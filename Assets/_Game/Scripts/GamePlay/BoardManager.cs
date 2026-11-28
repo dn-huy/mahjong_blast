@@ -26,6 +26,7 @@ namespace GamePlay
         [SerializeField] private FixedLevelSO _fixedLevel;
 
         [SerializeField] private PendingCardController _pendingController;
+        public PendingCardController pendingController => _pendingController;
         [SerializeField] private HintController _hintController;
         private Geometry.GeometryIndex _geometry;
         List<Card> _blockedCache = new();
@@ -52,7 +53,6 @@ namespace GamePlay
         private void OnEnable()
         {
             GamePlayEvent.GameLose += OnGameLose;
-            GamePlayEvent.GameWin += OnGameWin;
             GamePlayEvent.HighlightActiveCard += OnHighlightActiveCard;
             GamePlayEvent.ActiveGamePlay += OnActiveGamePlay;
             GamePlayEvent.HintFound += OnHintFound;
@@ -61,7 +61,6 @@ namespace GamePlay
         private void OnDisable()
         {
             GamePlayEvent.GameLose -= OnGameLose;
-            GamePlayEvent.GameWin -= OnGameWin;
             GamePlayEvent.HighlightActiveCard -= OnHighlightActiveCard;
             GamePlayEvent.ActiveGamePlay -= OnActiveGamePlay;
             GamePlayEvent.HintFound -= OnHintFound;
@@ -74,11 +73,6 @@ namespace GamePlay
             _levelEnded = true;
             ClearProgress();
             UIManager.instance.Show<PanelLose>();
-        }
-
-        private void OnGameWin()
-        {
-            UIManager.instance.Show<PanelWin>();
         }
 
         private void OnHintFound(int id1, int id2)
@@ -432,6 +426,7 @@ namespace GamePlay
             ClearProgress();
             GlobalObject.instance.dataManager.gameData.level++;
             GamePlayEvent.GameWin?.Invoke();
+            UIManager.instance.Show<PanelWin>();
         }
         private void ResetLevel()
         {
@@ -672,11 +667,14 @@ namespace GamePlay
             );
 
             card.Return2Board(position, 0.3f);
-            GlobalObject.instance.dataManager.gameData.boosterUndoCount--;
-            GamePlayEvent.ActiveBooster?.Invoke();
             SaveProgress();
         }
-
+        public void ActiveBoosterUndo(Card card)
+        {
+            RestorePendingCard(card);
+            GlobalObject.instance.dataManager.gameData.boosterUndoCount--;
+            GamePlayEvent.ActiveBooster?.Invoke();
+        }
         public void Undo()
         {
             if (_pendingController != null)
@@ -879,6 +877,12 @@ namespace GamePlay
         public Card GetCard(int cardId)
         {
             return _cards[cardId];
+        }
+        public void ReviveLevel()
+        {
+            _levelEnded = false;
+            _pendingController.ResetPendingCards();
+            GamePlayEvent.GameRevive?.Invoke();
         }
     }
 }

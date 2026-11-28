@@ -38,6 +38,7 @@ namespace GamePlay
             GamePlayEvent.EnableDragCard += OnEnableDragCard;
             GamePlayEvent.EnableSelectPair += OnEnableSelectPair;
             GamePlayEvent.PauseInput += OnPauseInput;
+            GamePlayEvent.GameRevive += OnLevelRevive;
         }
         private void OnDisable()
         {
@@ -49,6 +50,7 @@ namespace GamePlay
             GamePlayEvent.EnableDragCard -= OnEnableDragCard;
             GamePlayEvent.EnableSelectPair -= OnEnableSelectPair;
             GamePlayEvent.PauseInput -= OnPauseInput;
+            GamePlayEvent.GameRevive -= OnLevelRevive;
         }
         #region Event
         void OnLevelStart()
@@ -95,6 +97,10 @@ namespace GamePlay
                 _pauseList.Remove(sender);
                 _pausing = false;
             }
+        }
+        void OnLevelRevive()
+        {
+            _gamePlaying = true;
         }
         #endregion
         void Update()

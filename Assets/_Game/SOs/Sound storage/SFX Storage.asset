@@ -17,7 +17,7 @@ MonoBehaviour:
     _valueData:
     - _clipInfoList:
       - _clip: {fileID: 8300000, guid: adb24518d159048ca9cb62d63113784f, type: 3}
-        _volume: 0.5
+        _volume: 0.4
       cantPause: 1
     - _clipInfoList:
       - _clip: {fileID: 8300000, guid: 0dfe9f9829141478689194368436b534, type: 3}

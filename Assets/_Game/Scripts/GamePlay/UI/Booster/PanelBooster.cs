@@ -19,9 +19,20 @@ namespace GamePlay
             _btSuffle.AddListener(OnClickBoosterSuffle);
             _btUndo.AddListener(OnClickBoosterUndo);
 
-            _btHint.UpdateCount(_data.boosterHintCount);
-            _btSuffle.UpdateCount(_data.boosterSuffleCount);
-            _btUndo.UpdateCount(_data.boosterUndoCount);
+            UpdateBoosters();
+        }
+        private void OnEnable()
+        {
+            GamePlayEvent.LevelStart += OnLevelStart;
+        }
+        protected override void OnDisable()
+        {
+            base.OnDisable();
+            GamePlayEvent.LevelStart -= OnLevelStart;
+        }
+        void OnLevelStart()
+        {
+            UpdateBoosters();
         }
         #region Button OnCLick
         void OnClickBoosterHint()
@@ -46,6 +57,12 @@ namespace GamePlay
             });
         }
         #endregion
+        void UpdateBoosters()
+        {
+            _btHint.UpdateCount(_data.boosterHintCount);
+            _btSuffle.UpdateCount(_data.boosterSuffleCount);
+            _btUndo.UpdateCount(_data.boosterUndoCount);
+        }
         void ActiveHint()
         {
             if (_data.boosterHintCount > 0)

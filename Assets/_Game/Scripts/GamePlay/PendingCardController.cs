@@ -9,8 +9,8 @@ namespace GamePlay
     public class PendingCardController : MonoBehaviour
     {
         private List<Card> _pendingCards = new();
+        public List<Card> pendingCards => _pendingCards;
         private List<int> _pendingCardIdList = new();
-        public bool _canUndo => _pendingCards.Count > 0;
 
         [SerializeField] Transform[] _slots;
 
@@ -107,7 +107,7 @@ namespace GamePlay
         }
         public void Undo()
         {
-            if (!_canUndo)
+            if (CanUndo())
                 return;
 
 
@@ -115,21 +115,11 @@ namespace GamePlay
 
             _pendingCards.RemoveAt(_pendingCards.Count - 1);
 
-            //if (card == null)
-            //    return;
-
-            //int pendingIndex = _pendingCards.IndexOf(card);
-
-            //if (pendingIndex < 0)
-            //    return;
-
-            //_pendingCards.RemoveAt(pendingIndex);
-
-            BoardManager.instance.RestorePendingCard(card);
+            BoardManager.instance.ActiveBoosterUndo(card);
 
             SortCards();
-            UpdateProgress();
         }
+
         Vector2 GetEmptySlotPos()
         {
             return _slots[_pendingCards.Count].position;
@@ -261,6 +251,23 @@ namespace GamePlay
             }
             _isAutoMatching = false;
             GamePlayEvent.PauseInput?.Invoke(false, this);
+        }
+        public void ResetPendingCards()
+        {
+            while (CanUndo())
+            {
+                Card card = _pendingCards[_pendingCards.Count - 1];
+
+                _pendingCards.RemoveAt(_pendingCards.Count - 1);
+
+                BoardManager.instance.RestorePendingCard(card);
+
+            }
+            SortCards();
+        }
+        public bool CanUndo()
+        {
+            return _pendingCards.Count > 0;
         }
     }
 }

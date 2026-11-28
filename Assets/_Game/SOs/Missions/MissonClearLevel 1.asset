@@ -14,11 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _id: 1
   _rewards:
-  - _icon: {fileID: 21300000, guid: 19c8c403f85f3cd4f866753c33e319af, type: 3}
-    _reward: 0
+  - _item: {fileID: 11400000, guid: 863f1217aff62824bbded3794ec2f4a8, type: 2}
     _quantity: 2
-  - _icon: {fileID: 21300000, guid: fbc73023dea1b8643b576f8ec2725b8b, type: 3}
-    _reward: 1
+  - _item: {fileID: 11400000, guid: bb3126e127a99bd42960308eeeed57e3, type: 2}
     _quantity: 1
   _target: 5
   _description: Clear 5 level

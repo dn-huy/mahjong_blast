@@ -5,8 +5,8 @@ public abstract class MissionSO : ScriptableObject
 {
     [SerializeField] int _id;
     public int id => _id;
-    [SerializeField] MissionReward[] _rewards;
-    public MissionReward[] rewards => _rewards;
+    [SerializeField] RewardItem[] _rewards;
+    public RewardItem[] rewards => _rewards;
     [SerializeField] int _target;
     public int target => _target;
     public int progress { get; protected set; }
@@ -18,7 +18,7 @@ public abstract class MissionSO : ScriptableObject
     {
         if (CanClaim())
         {
-            foreach (MissionReward rw in _rewards)
+            foreach (RewardItem rw in _rewards)
                 rw.Claim();
             GlobalObject.instance.dataManager.gameData.CompleteMission(_id);
         }
@@ -50,31 +50,5 @@ public abstract class MissionSO : ScriptableObject
     {
         progress = GlobalObject.instance.dataManager.gameData.missions.GetValueOrDefault(_id, 0);
         ActiveMission();
-    }
-}
-
-[System.Serializable]
-public class MissionReward
-{
-    [SerializeField] Sprite _icon;
-    public Sprite icon => _icon;
-    [SerializeField] MissionRewardEnum _reward;
-    public MissionRewardEnum reward => _reward;
-    [SerializeField] int _quantity;
-    public int quantity => _quantity;
-    public void Claim()
-    {
-        switch (_reward)
-        {
-            case MissionRewardEnum.Hint:
-                GlobalObject.instance.dataManager.gameData.boosterHintCount += _quantity;
-                break;
-            case MissionRewardEnum.Suffle:
-                GlobalObject.instance.dataManager.gameData.boosterHintCount += _quantity;
-                break;
-            case MissionRewardEnum.Undo:
-                GlobalObject.instance.dataManager.gameData.boosterUndoCount += _quantity;
-                break;
-        }
     }
 }

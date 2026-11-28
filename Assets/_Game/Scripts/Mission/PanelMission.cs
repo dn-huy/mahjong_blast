@@ -34,7 +34,7 @@ public class PanelMission : UIPanelBase
         _chestInfo.Hide();
         _triggerScroll.enabled = false;
     }
-    public void ShowChestInfo(Vector3 position, MissionReward[] rewards)
+    public void ShowChestInfo(Vector3 position, RewardItem[] rewards)
     {
         _triggerScroll.enabled = true;
         _chestInfo.Show(position, rewards);

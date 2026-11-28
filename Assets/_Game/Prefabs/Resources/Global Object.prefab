@@ -106,6 +106,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2169f5041cedbf640a6f8435b63f70a2, type: 2}
   - {fileID: 11400000, guid: cab900a12addfc64b8cebc09b4577e99, type: 2}
   _scoreConfigSO: {fileID: 11400000, guid: 73350fc09d0ca0844b8d8c9f76b3f174, type: 2}
+  _levelRewardSO: {fileID: 11400000, guid: 9eea0699444af3649b34fcf87d2842f3, type: 2}
 --- !u!1001 &1560201114207312644
 PrefabInstance:
   m_ObjectHideFlags: 0
