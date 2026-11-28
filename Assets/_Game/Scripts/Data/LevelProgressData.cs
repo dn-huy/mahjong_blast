@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.AppUI.Redux;
 using UnityEngine;
 
 // One tile of a saved level. Position (x, y, layer) and face are enough to rebuild
@@ -29,10 +30,11 @@ public class LevelProgressData
     public int score;
     public List<SavedTile> tiles = new List<SavedTile>();
     public List<int> pending = new List<int>();
-
+    public int completedPair;
     public LevelProgressData(
         int level,
         int score,
+        int completedPair,
         List<GamePlay.Tile> boardTiles,
         bool[] removed,
         List<int> pendingIds,
@@ -40,12 +42,17 @@ public class LevelProgressData
     {
         this.level = level;
         this.score = score;
+        this.completedPair = completedPair;
 
         version = Application.version;
 
-        HashSet<int> pendingSet = new HashSet<int>(pendingIds);
         pending.AddRange(pendingIds);
-
+        UpdateTiles(boardTiles, removed, effectIndex);
+    }
+    public void UpdateTiles(List<GamePlay.Tile> boardTiles, bool[] removed, int[] effectIndex)
+    {
+        tiles.Clear();
+        HashSet<int> pendingSet = new HashSet<int>(pending);
         foreach (GamePlay.Tile tile in boardTiles)
         {
             int state = pendingSet.Contains(tile.id)
@@ -64,7 +71,6 @@ public class LevelProgressData
             });
         }
     }
-
     // Integrity check: a save that fails it is discarded and a new level is generated.
     public bool IsValid(int currentLevel, int pendingCapacity)
     {

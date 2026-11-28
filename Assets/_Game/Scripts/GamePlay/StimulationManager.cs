@@ -17,7 +17,7 @@ namespace GamePlay
             GamePlayEvent.CompleteCardPair -= OnCompleteCardPair;
         }
         [Button]
-        void OnCompleteCardPair(int point)
+        void OnCompleteCardPair()
         {
             Vector3 spawnPoint = transform.position + new Vector3(Random.Range(-_spawnRange.x, _spawnRange.x), Random.Range(-_spawnRange.y, _spawnRange.y));
             _stimulation.Show(_imgList[Random.Range(0, _imgList.Length)], spawnPoint);

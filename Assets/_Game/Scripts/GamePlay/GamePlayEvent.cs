@@ -11,11 +11,12 @@ namespace GamePlay
         public static UnityAction<bool> HighlightActiveCard;
         public static UnityAction<bool> EnableSelectPair;
         public static UnityAction<bool> EnableDragCard;
-        public static UnityAction<int> CompleteCardPair;
-        public static UnityAction<int> RestoreScore;
+        public static UnityAction CompleteCardPair;
+        public static UnityAction<int> CollectScore;
         public static UnityAction<bool, object> PauseInput;
         public static UnityAction ActiveBooster;
         public static UnityAction ActiveGamePlay;
+        public static UnityAction<LevelProgressData> RestoreGameProgress;
         public static UnityAction<int, int> HintFound;
     }
 }

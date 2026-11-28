@@ -15,6 +15,8 @@ namespace Base
         public GameData gameData { get; private set; }
         [SerializeField] MissionSO[] _missionList;
         public MissionSO[] missionList => _missionList;
+        [SerializeField] ScoreConfigSO _scoreConfigSO;
+        public ScoreConfigSO scoreConfigSO => _scoreConfigSO;
         private void Awake()
         {
             _settingData = new();

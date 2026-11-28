@@ -9,6 +9,7 @@ namespace GamePlay
     public class PendingCardController : MonoBehaviour
     {
         private List<Card> _pendingCards = new();
+        private List<int> _pendingCardIdList = new();
         public bool _canUndo => _pendingCards.Count > 0;
 
         [SerializeField] Transform[] _slots;
@@ -31,19 +32,33 @@ namespace GamePlay
         private void OnEnable()
         {
             GamePlayEvent.LevelStart += OnLevelStart;
+            GamePlayEvent.RestoreGameProgress += OnRestoreGame;
         }
 
         private void OnDisable()
         {
             GamePlayEvent.LevelStart -= OnLevelStart;
+            GamePlayEvent.RestoreGameProgress -= OnRestoreGame;
         }
-
+        #region Event
         void OnLevelStart()
         {
             _pendingCards.Clear();
             _autoCompleteCount = 0;
         }
-
+        void OnRestoreGame(LevelProgressData data)
+        {
+            List<Card> cards = new();
+            if (data.pending != null && data.pending.Count > 0)
+            {
+                foreach (int id in data.pending)
+                {
+                    cards.Add(BoardManager.instance.GetCard(id));
+                }
+            }
+            RestoreCards(cards);
+        }
+        #endregion
         public void AddCard(Card card)
         {
             if (card == null || _pendingCards.Count >= maxCapacity)
@@ -69,17 +84,27 @@ namespace GamePlay
                     });
                     _pendingCards.RemoveAt(i);
 
+                    UpdateProgress();
                     return;
                 }
             }
 
             _pendingCards.Add(card);
             SortCards();
-
+            UpdateProgress();
             if (_pendingCards.Count == maxCapacity)
                 GamePlayEvent.GameLose?.Invoke();
         }
-
+        void UpdateProgress()
+        {
+            _pendingCardIdList.Clear();
+            for (int i = 0; i < _pendingCards.Count; i++)
+            {
+                _pendingCardIdList.Add(_pendingCards[i].data.id);
+            }
+            BoardManager.instance.progress.pending = _pendingCardIdList;
+            BoardManager.instance.SaveProgress();
+        }
         public void Undo()
         {
             if (!_canUndo)
@@ -103,6 +128,7 @@ namespace GamePlay
             BoardManager.instance.RestorePendingCard(card);
 
             SortCards();
+            UpdateProgress();
         }
         Vector2 GetEmptySlotPos()
         {

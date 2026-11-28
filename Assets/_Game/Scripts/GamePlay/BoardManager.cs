@@ -37,13 +37,13 @@ namespace GamePlay
         [SerializeField] private float _slideLayerDelay = 0.06f;
 
         private bool _isAnimating;
-        private int _score;
         private int[] _effectIndex;
         private bool _levelEnded;
-        [SerializeField] private bool _forceTutorial;
         private Tween _effectTween;
         [SerializeField] CardCompleteEffect[] _effectList;
         [SerializeField] float _effectSpawnRate = 0.01f;
+        LevelProgressData _progress;
+        public LevelProgressData progress => _progress;
         private void Start()
         {
             _config = GlobalObject.instance.dataManager.gamePlayConfigSO;
@@ -118,7 +118,6 @@ namespace GamePlay
             KillEffect();
             _blockedCache.Clear();
             _levelEnded = false;
-            _score = 0;
             if (_config == null)
                 _config = GlobalObject.instance.dataManager.gamePlayConfigSO;
 
@@ -198,7 +197,7 @@ namespace GamePlay
                 ApplyFixedPending(fixedPendingStartId);
 
             ShowBlockedCards(GlobalObject.instance.dataManager.settingData.highlightActiveCard);
-            SaveProgress();
+            CreateNewProgress();
         }
 
         // Spawns only the board tiles of a fixed level (ids below
@@ -406,9 +405,8 @@ namespace GamePlay
 
             if (_cards[id2] != null)
                 _cards[id2].Remove();
-            _score += _config.pairPoint;
             SoundManager.instance.PlayAudioOnce(SFXEnum.PairComplete);
-            GamePlayEvent.CompleteCardPair?.Invoke(_config.pairPoint);
+            GamePlayEvent.CompleteCardPair?.Invoke();
             CheckWin();
         }
 
@@ -761,18 +759,18 @@ namespace GamePlay
         // valid save, so the caller generates a new level instead.
         private bool TryRestoreLevel()
         {
-            if (_config == null || _center == null || _pendingController == null)
-                return false;
-
             GameData data = GlobalObject.instance.dataManager.gameData;
 
-            if (!data.TryLoadLevelProgress(out LevelProgressData saved))
+            if (!data.TryLoadLevelProgress(out _progress))
+            {
                 return false;
+            }
 
-            if (!saved.IsValid(data.level, _pendingController.maxCapacity))
+            if (!_progress.IsValid(data.level, _pendingController.maxCapacity))
             {
                 Debug.LogWarning("Saved level progress is invalid and was discarded.");
                 data.ClearLevelProgress();
+                Debug.LogError("invalid");
                 return false;
             }
 
@@ -782,7 +780,7 @@ namespace GamePlay
 
             _levelData = new LevelData
             {
-                tiles = saved.ToTiles(),
+                tiles = _progress.ToTiles(),
                 solution = new List<int>()
             };
 
@@ -796,7 +794,7 @@ namespace GamePlay
 
             for (int i = 0; i < count; i++)
             {
-                SavedTile tile = saved.tiles[i];
+                SavedTile tile = _progress.tiles[i];
 
                 _removed[i] = tile.state != SavedTile.OnBoard;
                 _effectIndex[i] = tile.effect >= 0 && tile.effect < _effectList.Length
@@ -804,53 +802,39 @@ namespace GamePlay
                     : -1;
             }
 
-            SpawnBoard(saved);
+            SpawnBoard(_progress);
             PlaySpawnEffect();
 
             // LevelStart resets Pending and the score, so they are restored after it.
             GamePlayEvent.LevelStart?.Invoke();
 
-            List<Card> pendingCards = new List<Card>(saved.pending.Count);
-
-            foreach (int id in saved.pending)
-                pendingCards.Add(_cards[id]);
-
-            _pendingController.RestoreCards(pendingCards);
-
-            _score = saved.score;
-            GamePlayEvent.RestoreScore?.Invoke(_score);
-
             ShowBlockedCards(GlobalObject.instance.dataManager.settingData.highlightActiveCard);
+            GamePlayEvent.RestoreGameProgress?.Invoke(_progress);
             return true;
         }
-
-        private void SaveProgress()
+        void CreateNewProgress()
         {
-            if (_levelEnded || _levelData == null || _removed == null || _pendingController == null)
+            _progress = new LevelProgressData(
+                 GlobalObject.instance.dataManager.gameData.level,
+                 0,
+                 0,
+                 _levelData.tiles,
+                 _removed,
+                 _pendingController.GetPendingCardIds(),
+                 _effectIndex
+             );
+            SaveProgress();
+        }
+        public void SaveProgress()
+        {
+            if (_levelEnded)
                 return;
-
-            if (GlobalObject.instance == null)
-                return;
-
-            // Pairs still merging already count: they are matched and will score.
-
-            LevelProgressData progress = new LevelProgressData(
-                GlobalObject.instance.dataManager.gameData.level,
-                _score,
-                _levelData.tiles,
-                _removed,
-                _pendingController.GetPendingCardIds(),
-                _effectIndex
-            );
-
+            _progress.UpdateTiles(_levelData.tiles, _removed, _effectIndex);
             GlobalObject.instance.dataManager.gameData.SaveLevelProgress(progress);
         }
 
         private void ClearProgress()
         {
-            if (GlobalObject.instance == null)
-                return;
-
             GlobalObject.instance.dataManager.gameData.ClearLevelProgress();
         }
 
