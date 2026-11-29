@@ -19,5 +19,7 @@ namespace GamePlay
         public static UnityAction ActiveGamePlay;
         public static UnityAction<LevelProgressData> RestoreGameProgress;
         public static UnityAction<int, int> HintFound;
+        public static UnityAction<int> LevelScore;
+        public static UnityAction FullCombo;
     }
 }

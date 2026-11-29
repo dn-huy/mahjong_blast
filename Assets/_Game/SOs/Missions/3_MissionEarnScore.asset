@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3aa4f3094152fdd41aacd059abe08029, type: 3}
+  m_Name: 3_MissionEarnScore
+  m_EditorClassIdentifier: 
+  _id: 3
+  _rewards:
+  - _item: {fileID: 11400000, guid: bb3126e127a99bd42960308eeeed57e3, type: 2}
+    _quantity: 2
+  - _item: {fileID: 11400000, guid: 86be21eb2b82f90429de815108ed4163, type: 2}
+    _quantity: 2
+  _target: 50000
+  _description: Earn 50000 point

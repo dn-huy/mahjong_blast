@@ -100,11 +100,15 @@ MonoBehaviour:
   _cardCollectionSO: {fileID: 11400000, guid: 2a19664b4a201564b8a53e56eb7a3add, type: 2}
   _gamePlayConfigSO: {fileID: 11400000, guid: 0fbae55982cf81b42a7d0b483416425e, type: 2}
   _missionList:
-  - {fileID: 11400000, guid: 88fcb9de7a1c07e45943e2c00efe4f37, type: 2}
-  - {fileID: 11400000, guid: 38015fa7d0873ad47a8c31295fb3b1a0, type: 2}
   - {fileID: 11400000, guid: f557684863431ae4b940a669c52d777a, type: 2}
   - {fileID: 11400000, guid: 2169f5041cedbf640a6f8435b63f70a2, type: 2}
+  - {fileID: 11400000, guid: 88fcb9de7a1c07e45943e2c00efe4f37, type: 2}
+  - {fileID: 11400000, guid: 38015fa7d0873ad47a8c31295fb3b1a0, type: 2}
   - {fileID: 11400000, guid: cab900a12addfc64b8cebc09b4577e99, type: 2}
+  - {fileID: 11400000, guid: 31d7656257e02b44b98285740b8100cd, type: 2}
+  - {fileID: 11400000, guid: e5d6212df1da74544b88a27481d97cc6, type: 2}
+  - {fileID: 11400000, guid: 8f8477af918917a4996ef7fed2e77dbd, type: 2}
+  - {fileID: 11400000, guid: 6e5c010cfc7580b49a792d7e01912156, type: 2}
   _scoreConfigSO: {fileID: 11400000, guid: 73350fc09d0ca0844b8d8c9f76b3f174, type: 2}
   _levelRewardSO: {fileID: 11400000, guid: 9eea0699444af3649b34fcf87d2842f3, type: 2}
 --- !u!1001 &1560201114207312644

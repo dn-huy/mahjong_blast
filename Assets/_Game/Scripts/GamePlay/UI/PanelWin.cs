@@ -21,6 +21,7 @@ namespace GamePlay
         [SerializeField] TextMeshProUGUI _levelRewardTmp;
         [SerializeField] GameObject _chestOpen;
         [SerializeField] GameObject _chestClose;
+        [SerializeField] GameObject _newHighScore;
         private void Start()
         {
             _btNext.onClick.AddListener(OnClickNext);
@@ -77,12 +78,14 @@ namespace GamePlay
         {
             _canvasGroup.DOFade(1, 0.5f);
             _canvasGroup.interactable = true;
-            int score = UIManager.instance.Get<PanelGamePlay>().scoreCalculator.score;
+            ScoreCalculator scoreCal = UIManager.instance.Get<PanelGamePlay>().scoreCalculator;
+            int score = scoreCal.score;
             int count = 0;
             DOTween.To(() => 0, x => count = x, score, 1).OnUpdate(() =>
             {
                 _scoreTmp.SetText(count.ToString());
             });
+            _newHighScore.SetActive(scoreCal.isHighScore);
         }
         void Close()
         {

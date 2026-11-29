@@ -50,7 +50,16 @@ public class GameData : Base.CustomSaveData
         get => LoadValue("last_date", new DateTime());
         set => SaveValue("last_date", value);
     }
-
+    public int highScore
+    {
+        get => LoadValue("high_score", 0);
+        set => SaveValue("high_score", value);
+    }
+    public GameData()
+    {
+        _missions = LoadValue("mission_dict", new Dictionary<int, int>());
+        _completeMissionList = LoadValue("complete_mission_list", new List<int>());
+    }
     // ---- Level progress (resume an unfinished level) ----
     public void SaveLevelProgress(LevelProgressData progress)
     {
@@ -90,11 +99,6 @@ public class GameData : Base.CustomSaveData
             ES3.DeleteKey("level_progress", FilePath);
     }
 
-    public GameData()
-    {
-        _missions = LoadValue("mission_dict", new Dictionary<int, int>());
-        _completeMissionList = LoadValue("complete_mission_list", new List<int>());
-    }
     public bool IsMissionComplete(int missionId)
     {
         if (_completeMissionList.Contains(missionId))

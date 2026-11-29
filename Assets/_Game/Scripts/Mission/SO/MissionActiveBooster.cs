@@ -1,7 +1,7 @@
 using GamePlay;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "MissionActiveBooster", menuName = "Scriptable Objects/MissionActiveBooster")]
+[CreateAssetMenu(fileName = "MissionActiveBooster", menuName = "Scriptable Objects/Missions/MissionActiveBooster")]
 public class MissionActiveBooster : MissionSO
 {
     public override void ActiveMission()

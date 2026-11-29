@@ -9,14 +9,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3aa4f3094152fdd41aacd059abe08029, type: 3}
-  m_Name: MissionEarnScore 1
+  m_Script: {fileID: 11500000, guid: 5681418f0fad54c4f84449282a498dee, type: 3}
+  m_Name: 8_MissionFullCombo
   m_EditorClassIdentifier: 
-  _id: 4
+  _id: 8
   _rewards:
   - _item: {fileID: 11400000, guid: bb3126e127a99bd42960308eeeed57e3, type: 2}
-    _quantity: 3
+    _quantity: 1
   - _item: {fileID: 11400000, guid: 86be21eb2b82f90429de815108ed4163, type: 2}
-    _quantity: 3
-  _target: 100000
-  _description: Earn 100000 point
+    _quantity: 1
+  _target: 3
+  _description: Complete full combo 3 time

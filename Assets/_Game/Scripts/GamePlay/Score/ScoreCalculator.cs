@@ -17,6 +17,9 @@ namespace GamePlay
         int _pairCount;
         ScoreConfigSO _config;
         const float ANIM_DURATION = 0.5f;
+        bool _fullCombo;
+        [SerializeField] GameObject _newRecord;
+        public bool isHighScore => _newRecord.activeSelf;
         private void Awake()
         {
             _config = GlobalObject.instance.dataManager.scoreConfigSO;
@@ -26,12 +29,14 @@ namespace GamePlay
             GamePlayEvent.CompleteCardPair += OnCompleteCardPair;
             GamePlayEvent.LevelStart += OnLevelStart;
             GamePlayEvent.RestoreGameProgress += OnRestoreGame;
+            GamePlayEvent.GameWin += OnGameWin;
         }
         private void OnDisable()
         {
             GamePlayEvent.CompleteCardPair -= OnCompleteCardPair;
             GamePlayEvent.LevelStart -= OnLevelStart;
             GamePlayEvent.RestoreGameProgress -= OnRestoreGame;
+            GamePlayEvent.GameWin -= OnGameWin;
         }
         #region Event
         void OnCompleteCardPair()
@@ -45,19 +50,31 @@ namespace GamePlay
             BoardManager.instance.progress.score = _score;
             BoardManager.instance.SaveProgress();
             GamePlayEvent.CollectScore?.Invoke(earnScore);
+
+            if (_fullCombo == false && IsFullCombo())
+            {
+                _fullCombo = true;
+                GamePlayEvent.FullCombo?.Invoke();
+            }
             UpdateUI(true);
         }
         void OnRestoreGame(LevelProgressData data)
         {
             _score = data.score;
             _pairCount = data.completedPair;
+            _fullCombo = IsFullCombo();
             UpdateUI(true);
         }
         void OnLevelStart()
         {
             _score = _tempPoint = 0;
             _pairCount = 0;
+            _fullCombo = false;
             UpdateUI(false);
+        }
+        void OnGameWin()
+        {
+            GamePlayEvent.LevelScore?.Invoke(_score);
         }
         #endregion
         void UpdateUI(bool animation)
@@ -75,8 +92,7 @@ namespace GamePlay
                 combo = comboList[i];
                 break;
             }
-            bool maxCombo = combo.nextComboRequire == 0;
-            float fill = maxCombo ? 1 : (float)totalPair / combo.nextComboRequire;
+            float fill = _fullCombo ? 1 : (float)totalPair / combo.nextComboRequire;
             if (animation)
             {
                 DOTween.To(() => _tempPoint, x => _tempPoint = x, _score, ANIM_DURATION).OnUpdate(() =>
@@ -91,11 +107,19 @@ namespace GamePlay
                 _scoreTmp.SetText(_score.ToString());
                 _comboFill.fillAmount = fill;
             }
-            if (maxCombo)
-                _pairCountTmp.SetText("max");
+            if (_fullCombo)
+                _pairCountTmp.SetText("Full Combo");
             else
                 _pairCountTmp.SetText($"{totalPair}/{combo.nextComboRequire}");
             _multiplyTmp.SetText($"x{combo.multiply}");
+
+            if (_score <= GlobalObject.instance.dataManager.gameData.highScore)
+                _newRecord.SetActive(false);
+            else
+            {
+                GlobalObject.instance.dataManager.gameData.highScore = _score;
+                _newRecord.SetActive(true);
+            }
         }
         ScoreConfigSO.ComboData GetComboData(int totalPair)
         {
@@ -107,6 +131,10 @@ namespace GamePlay
                     return comboList[i];
             }
             return comboList[comboList.Length - 1];
+        }
+        bool IsFullCombo()
+        {
+            return GetComboData(_pairCount).nextComboRequire == 0;
         }
     }
 }

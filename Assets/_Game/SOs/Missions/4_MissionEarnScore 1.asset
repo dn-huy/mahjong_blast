@@ -9,12 +9,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e9821a1abecf6894aaad391e05e40b83, type: 3}
-  m_Name: MissionActiveBooster
+  m_Script: {fileID: 11500000, guid: 3aa4f3094152fdd41aacd059abe08029, type: 3}
+  m_Name: 4_MissionEarnScore 1
   m_EditorClassIdentifier: 
-  _id: 2
+  _id: 4
   _rewards:
   - _item: {fileID: 11400000, guid: bb3126e127a99bd42960308eeeed57e3, type: 2}
-    _quantity: 2
-  _target: 3
-  _description: Active 3 booster
+    _quantity: 3
+  - _item: {fileID: 11400000, guid: 86be21eb2b82f90429de815108ed4163, type: 2}
+    _quantity: 3
+  _target: 100000
+  _description: Earn 100000 point

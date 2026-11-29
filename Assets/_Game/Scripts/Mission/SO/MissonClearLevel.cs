@@ -1,7 +1,7 @@
 using GamePlay;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "MissonClearLevel", menuName = "Scriptable Objects/MissonClearLevel")]
+[CreateAssetMenu(fileName = "MissonClearLevel", menuName = "Scriptable Objects/Missions/MissonClearLevel")]
 public class MissonClearLevel : MissionSO
 {
     public override void ActiveMission()

@@ -1,7 +1,7 @@
 using GamePlay;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "MissionEarnScore", menuName = "Scriptable Objects/MissionEarnScore")]
+[CreateAssetMenu(fileName = "MissionEarnScore", menuName = "Scriptable Objects/Missions/MissionEarnScore")]
 public class MissionEarnScore : MissionSO
 {
     public override void ActiveMission()

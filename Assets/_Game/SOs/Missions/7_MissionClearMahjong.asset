@@ -9,14 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d87fdef81010e0642a4d8bf64c789a5a, type: 3}
-  m_Name: MissonClearLevel 1
+  m_Script: {fileID: 11500000, guid: 429f1a3d9c15f9840bb2e5eff1cfd662, type: 3}
+  m_Name: 7_MissionClearMahjong
   m_EditorClassIdentifier: 
-  _id: 1
+  _id: 7
   _rewards:
-  - _item: {fileID: 11400000, guid: 863f1217aff62824bbded3794ec2f4a8, type: 2}
-    _quantity: 2
   - _item: {fileID: 11400000, guid: bb3126e127a99bd42960308eeeed57e3, type: 2}
     _quantity: 1
-  _target: 5
-  _description: Clear 5 level
+  _target: 100
+  _description: Clear 100 mahjong
