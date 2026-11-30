@@ -75,6 +75,8 @@ namespace GamePlay
         void OnGameWin()
         {
             GamePlayEvent.LevelScore?.Invoke(_score);
+            if (_score > GlobalObject.instance.dataManager.gameData.highScore)
+                GlobalObject.instance.dataManager.gameData.highScore = _score;
         }
         #endregion
         void UpdateUI(bool animation)
@@ -116,10 +118,7 @@ namespace GamePlay
             if (_score <= GlobalObject.instance.dataManager.gameData.highScore)
                 _newRecord.SetActive(false);
             else
-            {
-                GlobalObject.instance.dataManager.gameData.highScore = _score;
                 _newRecord.SetActive(true);
-            }
         }
         ScoreConfigSO.ComboData GetComboData(int totalPair)
         {
